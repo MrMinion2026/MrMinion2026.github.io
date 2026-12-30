@@ -531,6 +531,37 @@ function initWebGL() {
   );
   satOrbit.add(satDot);
 
+  // 3 орбитальные дуги связи Multi-Path 3x над горизонтом с импульсами данных
+  const arcGroup = new THREE.Group();
+  world.add(arcGroup);
+  const arcSpecs = [
+    { p1: new THREE.Vector3(-2.3, 5.15, 0.3), p2: new THREE.Vector3(0.4, 5.62, 0.5), h: 6.25, col: 0x38bdf8, spd: 0.55, ph: 0.0 },
+    { p1: new THREE.Vector3(-0.6, 5.58, 0.4), p2: new THREE.Vector3(2.2, 5.18, 0.2), h: 6.32, col: 0x818cf8, spd: 0.45, ph: 0.4 },
+    { p1: new THREE.Vector3(-1.5, 5.42, 0.2), p2: new THREE.Vector3(1.5, 5.42, 0.2), h: 6.48, col: 0x34d399, spd: 0.65, ph: 0.7 }
+  ];
+  const arcPulses = [];
+  arcSpecs.forEach(cfg => {
+    const mid = cfg.p1.clone().add(cfg.p2).multiplyScalar(0.5).normalize().multiplyScalar(cfg.h);
+    const curve = new THREE.QuadraticBezierCurve3(cfg.p1, mid, cfg.p2);
+    const pts = curve.getPoints(48);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.42 });
+    arcGroup.add(new THREE.Line(geo, mat));
+
+    const pMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.036, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    arcGroup.add(pMesh);
+    arcPulses.push({ curve, mesh: pMesh, spd: cfg.spd, ph: cfg.ph });
+  });
+
+  // Грозовые разряды (короткие вспышки в облачном слое)
+  const lightningLight = new THREE.PointLight(0xe0f2fe, 0, 4.5);
+  lightningLight.position.set(-0.9, 5.65, 1.3);
+  world.add(lightningLight);
+  let nextFlash = 2.0;
+
   const starCount = isUltra ? 2200 : 1400;
   const starGeo = new THREE.BufferGeometry();
   const starPos = new Float32Array(starCount * 3);
@@ -559,6 +590,18 @@ function initWebGL() {
     planet.rotation.y += 0.00055 * sp;
     clouds.rotation.y += 0.00085 * sp;
     satDot.position.set(Math.cos(a) * 5.96, Math.sin(a) * 5.96, 0);
+    const tSec = performance.now() * 0.001;
+    arcPulses.forEach(p => {
+      const u = (tSec * p.spd * sp + p.ph) % 1.0;
+      p.mesh.position.copy(p.curve.getPointAt(u));
+    });
+    if (isOn && tSec > nextFlash) {
+      lightningLight.intensity = 4.5;
+      lightningLight.position.x = (Math.random() - 0.5) * 2.8;
+      nextFlash = tSec + 2.5 + Math.random() * 4.5;
+    } else {
+      lightningLight.intensity *= 0.78;
+    }
     renderer.render(scene, camera);
   }
   setSeason(curS);
