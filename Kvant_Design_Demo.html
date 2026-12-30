@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Kvant SD-WAN</title>
+<title>KVANT Shield</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="three.min.js"></script>
 <style>
@@ -89,7 +89,7 @@
 <canvas id="webgl-bg"></canvas>
 <div class="wrap">
   <div class="topbar">
-    <div class="logo"><span class="logo-orb"></span><span>Kvant SD-WAN</span></div>
+    <div class="logo"><span class="logo-orb"></span><span>KVANT Shield</span></div>
     <div class="top-right">
       <button class="season-btn" id="seasonBtn" onclick="cycleSeason()">❄️</button>
       <select class="lang-sel" id="langSelect" onchange="changeLang(this.value)">
@@ -105,7 +105,7 @@
     </div>
     <div class="card">
       <div class="metrics">
-        <div class="m-box"><div class="m-lbl" id="lblSpd">Экономия</div><div class="m-val mint" id="mSpd">до 80%</div></div>
+        <div class="m-box"><div class="m-lbl" id="lblSpd">Режим связи</div><div class="m-val mint" id="mSpd">SATCOM / 3G</div></div>
         <div class="m-box"><div class="m-lbl" id="lblPing">Задержка</div><div class="m-val" id="mPing">16 мс</div></div>
         <div class="m-box"><div class="m-lbl" id="lblSplit">Банки РФ</div><div class="m-val">Напрямую</div></div>
       </div>
@@ -125,7 +125,7 @@
     <div class="card">
       <div class="sec-title" id="payTitle" style="margin-bottom:12px;">💳 Тарифы и продление</div>
       <div class="tariff">
-        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>⚡ Старт • 3 дня</span><span style="color:var(--accent);">390 ₽ / 5 USDT</span></div>
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>⚡ Пробный старт • 5 дней (до 7 ГБ)</span><span style="color:var(--accent);">390 ₽ / 5 USDT</span></div>
         <div style="font-size:12px; color:var(--muted); margin-top:4px;">Тест ускорения • 3 канала Multi-Path + AUTO-SATCOM</div>
         <div class="pay-btns"><button class="p-btn" onclick="paySelect('test_3d', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('test_3d', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('test_3d', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('test_3d', 'trc20')">💵 Trust TRC20</button></div>
       </div>
@@ -212,7 +212,7 @@ function setSeason(k) {
 function cycleSeason() { haptic("medium"); setSeason(order[(order.indexOf(curS)+1)%4]); }
 
 const i18n = {
-  ru: { on: "АКТИВЕН", off: "ПАУЗА", stOn: "● AUTO-SATCOM • Multi-Path 3x", stOff: "○ Контур остановлен", spd: "Экономия", ping: "Задержка", split: "Банки РФ", srv: "🌌 Узлы связи (Автопилот)", test: "✦ Пинг", n1: "Контур", n2: "Тарифы", n3: "Команда", n4: "Кабинет", pay: "💳 Тарифы и продление", refBtn: "✦ Пригласить друга (+10 дней)" },
+  ru: { on: "АКТИВЕН", off: "ПАУЗА", stOn: "● AUTO-SATCOM • Multi-Path 3x", stOff: "○ Контур остановлен", spd: "Режим связи", ping: "Задержка", split: "Банки РФ", srv: "🌌 Узлы связи (Автопилот)", test: "✦ Пинг", n1: "Контур", n2: "Тарифы", n3: "Команда", n4: "Кабинет", pay: "💳 Тарифы и продление", refBtn: "✦ Пригласить друга (+10 дней)" },
   en: { on: "ACTIVE", off: "PAUSED", stOn: "● AUTO-SATCOM • Multi-Path 3x", stOff: "○ Standby", spd: "Traffic Save", ping: "Latency", split: "Local Split", srv: "🌌 Nodes (Autopilot)", test: "✦ Ping", n1: "Mesh", n2: "Plans", n3: "Team", n4: "Account", pay: "💳 Plans & Renewal", refBtn: "✦ Invite Friend (+10 Days)" },
   zh: { on: "已开启", off: "暂停", stOn: "● AUTO-SATCOM • 3通道并发", stOff: "○ 待机中", spd: "流量节省", ping: "延迟", split: "智能分流", srv: "🌌 全球节点", test: "✦ 测速", n1: "节点", n2: "套餐", n3: "邀请", n4: "账户", pay: "💳 订阅与续费", refBtn: "✦ 邀请好友" },
   ar: { on: "نشط", off: "متوقف", stOn: "● AUTO-SATCOM • 3 مسارات", stOff: "○ استعداد", spd: "توفير", ping: "الاستجابة", split: "المسار", srv: "🌌 المواقع", test: "✦ فحص", n1: "الشبكة", n2: "الباقات", n3: "الفريق", n4: "الحساب", pay: "💳 الباقات", refBtn: "✦ ادعُ صديقاً" },
@@ -261,10 +261,40 @@ function goTab(id, btn) {
   btn.classList.add("active");
 }
 
+function syncFilterTabs() {
+  const tabs = document.querySelectorAll(".f-tab");
+  tabs.forEach(tab => {
+    const oc = tab.getAttribute("onclick") || "";
+    if (oc.includes("'all'")) {
+      tab.innerText = "Все (" + servers.length + ")";
+      tab.style.display = "inline-flex";
+    } else if (oc.includes("'rf'")) {
+      const cnt = servers.filter(s => s.tag === "rf").length;
+      tab.style.display = cnt > 0 ? "inline-flex" : "none";
+    } else if (oc.includes("'fast'")) {
+      const cnt = servers.filter(s => s.tag === "fast").length;
+      tab.style.display = cnt > 0 ? "inline-flex" : "none";
+    } else if (oc.includes("'clean'")) {
+      const cnt = servers.filter(s => s.tag === "clean").length;
+      tab.style.display = cnt > 0 ? "inline-flex" : "none";
+    }
+  });
+}
+
 function drawServers() {
+  syncFilterTabs();
   const box = document.getElementById("srvContainer");
+  if (!box) return;
   box.innerHTML = "";
-  servers.filter(s => curTag === "all" || s.tag === curTag || s.id === "auto").forEach(s => {
+  if (!servers.some(s => s.id === curSrv) && servers.length > 0) {
+    curSrv = servers[0].id;
+  }
+  const list = servers.filter(s => curTag === "all" || s.tag === curTag || s.id === "auto");
+  if (list.length === 0) {
+    box.innerHTML = '<div style="text-align:center;padding:18px;color:#94A3B8;font-size:13px;">Нет доступных узлов в этой категории</div>';
+    return;
+  }
+  list.forEach(s => {
     const row = document.createElement("div");
     row.className = "srv-row" + (s.id === curSrv ? " selected" : "");
     row.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:19px;">${s.flag}</span><div><div class="srv-name">${s.name}</div><div class="srv-sub">${s.sub}</div></div></div><span class="srv-ms">${s.ms} мс</span>`;
@@ -311,7 +341,7 @@ function toggleConn() {
   document.getElementById("cLbl").innerText = isOn ? t.on : t.off;
   document.getElementById("stText").innerText = isOn ? t.stOn : t.stOff;
   document.getElementById("stText").style.color = isOn ? "var(--accent)" : "#94A3B8";
-  document.getElementById("mSpd").innerText = isOn ? "до 80%" : "Пауза";
+  document.getElementById("mSpd").innerText = isOn ? "SATCOM / 3G" : "Пауза";
 }
 
 function detectGPUTier() {
@@ -606,6 +636,7 @@ function initWebGL() {
 
 setSeason(curS);
 drawServers();
+scanPings();
 initWebGL();
 </script>
 </body>
