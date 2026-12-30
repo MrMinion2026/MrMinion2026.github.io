@@ -3,71 +3,203 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Изменить текст в PDF документе онлайн без потери шрифта — Telegram-бот</title>
-  <meta name="description" content="Как изменить PDF файл и заменить текст онлайн бесплатно без потери шрифтов и верстки. Умный Telegram-бот для точечного редактирования PDF и работы с шаблонами.">
-  <meta name="keywords" content="изменить текст в pdf, изменить pdf файл, изменить pdf онлайн, редактировать pdf без потери шрифта, pdf бот телеграм">
+  <title>PDF Studio PRO — Аккуратное редактирование PDF в Telegram</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #0f172a; color: #f8fafc; line-height: 1.6; padding: 20px; }
-    .container { max-width: 720px; margin: 30px auto; background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 32px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-    .badge { display: inline-block; background: rgba(14, 165, 233, 0.15); color: #38bdf8; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; margin-bottom: 16px; }
-    h1 { font-size: 28px; line-height: 1.25; margin-bottom: 16px; color: #ffffff; }
-    p.lead { font-size: 17px; color: #cbd5e1; margin-bottom: 28px; }
-    .btn { display: block; width: 100%; text-align: center; background: #0ea5e9; color: #ffffff; text-decoration: none; font-size: 18px; font-weight: 700; padding: 16px 24px; border-radius: 12px; transition: 0.2s; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4); }
-    .btn:hover { background: #0284c7; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 32px 0; }
-    @media (min-width: 600px) { .grid { grid-template-columns: 1fr 1fr; } }
-    .card { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-    .card h3 { font-size: 16px; color: #38bdf8; margin-bottom: 8px; }
-    .card p { font-size: 14px; color: #94a3b8; }
-    .steps { background: #0f172a; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
-    .steps h2 { font-size: 18px; margin-bottom: 12px; }
-    .steps ol { padding-left: 20px; color: #cbd5e1; font-size: 15px; }
-    .steps li { margin-bottom: 8px; }
-    .footer { text-align: center; font-size: 12px; color: #64748b; margin-top: 24px; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --badge: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 44px 20px 60px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      color: var(--badge);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: 34px;
+      margin: 0 0 16px;
+      line-height: 1.22;
+    }
+    h2 {
+      font-size: 24px;
+      margin: 48px 0 20px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 0 0 30px;
+      max-width: 680px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 16px 30px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 17px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn:active { transform: scale(0.99); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #f1f5f9;
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .step-num {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--badge);
+      font-weight: 700;
+      min-width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      margin-top: 2px;
+    }
+    .step div strong { display: block; margin-bottom: 3px; }
+    .step div span { color: var(--muted); font-size: 15px; }
+    .cta-box {
+      margin-top: 48px;
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    .cta-box h3 { margin: 0 0 10px; font-size: 22px; }
+    .cta-box p { margin: 0 0 22px; color: var(--muted); }
+    .footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--card);
+      color: #64748b;
+      font-size: 13px;
+      text-align: center;
+    }
   </style>
-  <meta name="yandex-verification" content="83f757e3a92f4d78" />
 </head>
 <body>
   <div class="container">
-    <span class="badge">Работает прямо в Telegram • 2 теста бесплатно</span>
-    <h1>Как изменить текст в PDF документе без потери шрифтов и верстки</h1>
-    <p class="lead">Обычные онлайн-редакторы заменяют красивый шрифт на кривой Arial и сдвигают таблицы. Наш движок вносит точечные правки прямо в структуру файла за 10 секунд.</p>
-    
-    <a href="https://t.me/pdf_editor_pro26_bot" class="btn">🚀 Открыть PDF-редактор в Telegram</a>
+    <div class="badge">Работает прямо в Telegram • Без установки программ</div>
+    <h1>PDF Studio PRO — аккуратное редактирование PDF за пару кликов</h1>
+    <p class="subtitle">
+      Меняйте текст, даты, суммы и реквизиты в договорах, счетах, накладных и макетах прямо со смартфона или компьютера с полным сохранением исходного оформления.
+    </p>
 
+    <a class="btn" href="https://t.me">🚀 Открыть редактор в Telegram</a>
+
+    <h2>✨ Возможности сервиса</h2>
     <div class="grid">
       <div class="card">
-        <h3>🔤 Сохранение родных шрифтов</h3>
-        <p>Алгоритм автоматически достраивает недостающие буквы и цифры в таблицу шрифта документа. Новый текст не отличается от оригинала.</p>
+        <h3>⚡ Быстрая работа с файлами</h3>
+        <p>Мгновенный поиск текста, таблиц и реквизитов в PDF-документах размером до 5 МБ.</p>
       </div>
       <div class="card">
-        <h3>📐 Микронная точность</h3>
-        <p>Просчитываем ширину каждого символа и кодировку — таблицы, рамки, отступы и логотипы остаются на своих местах.</p>
+        <h3>🎨 Сохранение исходного вида</h3>
+        <p>При замене текста шрифт, размер, цвет и выравнивание остаются такими же, как в оригинале.</p>
       </div>
       <div class="card">
-        <h3>📱 Удобно с телефона</h3>
-        <p>Не нужно попадать пальцем в мелкий шрифт. Бот нумерует все строки, а вы меняете их одним текстовым сообщением.</p>
+        <h3>📝 4 удобных режима правки</h3>
+        <p>Правка как обычный текст, заполнение списком, точечный выбор по строкам и пакетная подстановка для типовых документов.</p>
       </div>
       <div class="card">
-        <h3>📦 Шаблоны в JSON</h3>
-        <p>Сохраните разметку документа в JSON, чтобы в будущем заполнять десятки однотипных счетов или договоров за секунду.</p>
+        <h3>🛡️ Проверка ЭЦП и безопасность</h3>
+        <p>Уведомление о наличии цифровой подписи в файле, пошаговая отмена действий и возврат к исходнику в один клик.</p>
       </div>
     </div>
 
+    <h2>💡 Как это работает</h2>
     <div class="steps">
-      <h2>Как изменить PDF файл за 3 шага:</h2>
-      <ol>
-        <li>Отправьте ваш PDF-бланк, счет или договор боту в Telegram.</li>
-        <li>Выберите <b>«Заполнить формой»</b> и напишите правки в формате <code>1 Новое значение</code>.</li>
-        <li>Скачайте готовый PDF-документ с идеальной версткой или сохраните JSON-шаблон.</li>
-      </ol>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Отправьте PDF-файл в бот</strong>
+          <span>Загрузите договор, счёт, прайс или макет до 5 МБ прямо в чат Telegram.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Выберите удобный способ редактирования</strong>
+          <span>Отредактируйте документ как обычный текст, заполните поля списком, выберите нужные строки вручную или добавьте новую надпись.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Скачайте готовый документ</strong>
+          <span>Нажмите «Скачать PDF» и получите готовый файл с аккуратно сохранённой вёрсткой.</span>
+        </div>
+      </div>
     </div>
 
-    <a href="https://t.me/pdf_editor_pro26_bot" class="btn">Попробовать бесплатно на своём файле</a>
+    <div class="cta-box">
+      <h3>Готовы отредактировать документ?</h3>
+      <p>Запустите бота в Telegram, отправьте файл и оцените результат за несколько секунд.</p>
+      <a class="btn" href="https://t.me">Перейти в @pdf_editor_pro26_bot</a>
+    </div>
 
     <div class="footer">
-      Сервис предназначен исключительно для работы с собственными бланками, договорами и макетами. Изменение банковских чеков и государственных документов запрещено.
+      PDF Studio PRO • Сервис предназначен исключительно для работы с легальными документами и собственными макетами.
     </div>
   </div>
 </body>
