@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Kvant SD-WAN</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="three.min.js"></script>
+<style>
+  :root {
+    --accent: #38BDF8;
+    --accent2: #818CF8;
+    --glow: rgba(56, 189, 248, 0.42);
+    --gold: #FCD34D;
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
+  body {
+    background: #03050C; color: var(--text); min-height: 100vh;
+    padding: calc(10px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+    display: flex; justify-content: center; overflow-x: hidden;
+  }
+  #webgl-bg { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; }
+  .wrap { width: 100%; max-width: 430px; position: relative; z-index: 2; }
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    padding: 10px 12px; border-radius: 20px;
+    background: linear-gradient(165deg, rgba(18,26,48,0.86), rgba(9,13,26,0.92));
+    border: 1px solid rgba(255,255,255,0.14); margin-bottom: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.16);
+  }
+  .logo { font-size: 13px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 7px; white-space: nowrap; }
+  .logo-orb { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  .top-right { display: flex; align-items: center; gap: 5px; }
+  .season-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 13px; width: 28px; height: 26px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .lang-sel { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 6px; border-radius: 10px; outline: none; }
+  .lang-sel option { background: #0B0E1A; }
+  .vip-tag { background: linear-gradient(135deg, rgba(252,211,77,0.24), rgba(245,158,11,0.1)); border: 1px solid rgba(252,211,77,0.45); color: var(--gold); font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 99px; white-space: nowrap; }
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-zone { height: 255px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 6px 0 14px; position: relative; cursor: pointer; }
+  .status-pill { font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(8,12,24,0.75); border: 1px solid rgba(255,255,255,0.14); padding: 5px 13px; border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+  .hero-hud { text-align: center; background: radial-gradient(circle, rgba(6,10,22,0.72) 0%, transparent 75%); padding: 14px 28px; border-radius: 99px; }
+  .days-big { font-size: 32px; font-weight: 900; color: #fff; text-shadow: 0 2px 18px var(--glow); letter-spacing: -0.5px; }
+  .core-sub { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 1.4px; margin-top: 2px; }
+  .card {
+    background: linear-gradient(165deg, rgba(18,26,48,0.86), rgba(9,13,26,0.93));
+    border: 1px solid rgba(255,255,255,0.13); border-radius: 24px; padding: 15px; margin-bottom: 12px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .m-box { background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 10px 6px; text-align: center; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+  .m-lbl { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .m-val { font-size: 13px; font-weight: 800; color: #fff; margin-top: 3px; }
+  .m-val.mint { color: var(--accent); }
+  .sec-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .sec-title { font-size: 14px; font-weight: 800; color: #fff; }
+  .ping-btn { background: linear-gradient(180deg, rgba(129,140,248,0.3), rgba(99,102,241,0.15)); border: 1px solid rgba(129,140,248,0.45); color: #fff; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 12px; cursor: pointer; }
+  .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .f-tab { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); color: var(--muted); font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 12px; white-space: nowrap; cursor: pointer; }
+  .f-tab.active { background: rgba(56,189,248,0.2); border-color: var(--accent); color: #fff; }
+  .srv-list { max-height: 210px; overflow-y: auto; }
+  .srv-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 12px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; margin-bottom: 7px; cursor: pointer; }
+  .srv-row.selected { border-color: var(--accent); background: linear-gradient(90deg, rgba(56,189,248,0.18), rgba(129,140,248,0.08)); }
+  .srv-name { font-size: 13px; font-weight: 700; color: #fff; }
+  .srv-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .srv-ms { font-size: 11px; font-weight: 800; color: var(--accent); background: rgba(0,0,0,0.4); padding: 4px 9px; border-radius: 10px; }
+  .tariff { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; padding: 14px; margin-bottom: 10px; }
+  .tariff.vip { border-color: rgba(252,211,77,0.5); background: linear-gradient(145deg, rgba(252,211,77,0.15), rgba(245,158,11,0.04)); }
+  .pay-btns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; }
+  .p-btn { padding: 10px 8px; border-radius: 13px; border: 1px solid rgba(255,255,255,0.16); background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04)); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .main-cta { width: 100%; padding: 14px; border: none; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #030712; font-weight: 900; font-size: 14px; cursor: pointer; margin-top: 12px; box-shadow: 0 8px 24px var(--glow); }
+  .sec-cta { width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; background: rgba(255,255,255,0.07); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 10px; }
+  .sub-card { background: rgba(0,0,0,0.45); border: 1px solid rgba(56,189,248,0.35); border-radius: 16px; padding: 13px; margin-top: 10px; }
+  .link-text { font-size: 12px; color: var(--accent); word-break: break-all; margin-top: 6px; font-family: monospace; }
+  .input-box { width: 100%; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.55); color: #fff; font-size: 13px; margin-top: 10px; outline: none; }
+  .prog { height: 8px; background: rgba(0,0,0,0.5); border-radius: 99px; overflow: hidden; margin: 12px 0; }
+  .prog-fill { width: 60%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .bottom-nav { position: fixed; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: calc(100% - 28px); max-width: 430px; background: linear-gradient(180deg, rgba(20,28,50,0.95), rgba(9,13,26,0.98)); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; z-index: 99; box-shadow: 0 14px 36px rgba(0,0,0,0.85); }
+  .n-btn { background: none; border: none; color: var(--muted); font-size: 10px; font-weight: 700; padding: 7px 4px; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .n-btn svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .n-btn.active { background: rgba(56,189,248,0.18); color: var(--accent); }
+</style>
+</head>
+<body>
+<canvas id="webgl-bg"></canvas>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="logo-orb"></span><span>Kvant SD-WAN</span></div>
+    <div class="top-right">
+      <button class="season-btn" id="seasonBtn" onclick="cycleSeason()">❄️</button>
+      <select class="lang-sel" id="langSelect" onchange="changeLang(this.value)">
+        <option value="ru">🌐 RU</option><option value="en">🇺🇸 EN</option><option value="zh">🇨🇳 中文</option><option value="ar">🇦🇪 AR</option><option value="tr">🇹🇷 TR</option><option value="es">🇪🇸 ES</option>
+      </select>
+      <div class="vip-tag">👑 38 дн.</div>
+    </div>
+  </div>
+  <div id="tab-main" class="page active">
+    <div class="hero-zone" onclick="toggleConn()">
+      <div class="status-pill" id="stText">● AUTO-SATCOM • Multi-Path 3x</div>
+      <div class="hero-hud"><div class="days-big">38 дн.</div><div class="core-sub" id="cLbl">АКТИВЕН</div></div>
+    </div>
+    <div class="card">
+      <div class="metrics">
+        <div class="m-box"><div class="m-lbl" id="lblSpd">Экономия</div><div class="m-val mint" id="mSpd">до 80%</div></div>
+        <div class="m-box"><div class="m-lbl" id="lblPing">Задержка</div><div class="m-val" id="mPing">16 мс</div></div>
+        <div class="m-box"><div class="m-lbl" id="lblSplit">Банки РФ</div><div class="m-val">Напрямую</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-top"><span class="sec-title" id="srvTitle">🌌 Узлы связи (Автопилот)</span><button class="ping-btn" id="pingBtn" onclick="scanPings()">✦ Пинг</button></div>
+      <div class="filters">
+        <div class="f-tab active" onclick="setFilter(this, 'all')">Все (12)</div>
+        <div class="f-tab" onclick="setFilter(this, 'rf')">🛡 Каскад РФ</div>
+        <div class="f-tab" onclick="setFilter(this, 'fast')">⚡ Ультра</div>
+        <div class="f-tab" onclick="setFilter(this, 'clean')">💎 Бизнес IP</div>
+      </div>
+      <div class="srv-list" id="srvContainer"></div>
+    </div>
+  </div>
+  <div id="tab-pay" class="page">
+    <div class="card">
+      <div class="sec-title" id="payTitle" style="margin-bottom:12px;">💳 Тарифы и продление</div>
+      <div class="tariff">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>⚡ Старт • 3 дня</span><span style="color:var(--accent);">390 ₽ / 5 USDT</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Тест ускорения • 3 канала Multi-Path + AUTO-SATCOM</div>
+        <div class="pay-btns"><button class="p-btn" onclick="paySelect('test_3d', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('test_3d', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('test_3d', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('test_3d', 'trc20')">💵 Trust TRC20</button></div>
+      </div>
+      <div class="tariff">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>Стандарт • 30 дней</span><span style="color:var(--accent);">1 200 ₽ / 15 USDT</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Ускорение 3G/4G и спутника • Банки РФ напрямую</div>
+        <div class="pay-btns"><button class="p-btn" onclick="paySelect('std_1m', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('std_1m', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('std_1m', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('std_1m', 'trc20')">💵 Trust TRC20</button></div>
+      </div>
+      <div class="tariff" style="border-color: rgba(129, 140, 248, 0.45);">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>🔥 Оптимальный • 90 дней</span><span style="color:#A5B4FC;">2 900 ₽ / 36 USDT</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Выгода 20% • Постоянная ссылка подписки</div>
+        <div class="pay-btns"><button class="p-btn" onclick="paySelect('opt_3m', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('opt_3m', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('opt_3m', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('opt_3m', 'trc20')">💵 Trust TRC20</button></div>
+      </div>
+      <div class="tariff vip">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>👑 Бизнес / Вахта • 30 дней</span><span style="color:var(--gold);">3 100 ₽ / 38 USDT</span></div>
+        <div style="font-size:12px; color:#E2E8F0; margin-top:4px;">Выделенный чистый IP для бригады или офиса • до 3 устройств</div>
+        <div class="pay-btns"><button class="p-btn" onclick="paySelect('vip_1m', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('vip_1m', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('vip_1m', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('vip_1m', 'trc20')">💵 Trust TRC20</button></div>
+      </div>
+      <div class="tariff">
+        <div style="display:flex; justify-content:space-between; font-weight:800; font-size:14px;"><span>🚀 Годовой Безлимит • 365 дней</span><span style="color:var(--accent);">9 900 ₽ / 120 USDT</span></div>
+        <div style="font-size:12px; color:var(--muted); margin-top:4px;">Максимальная выгода на весь год + приоритет 24/7</div>
+        <div class="pay-btns"><button class="p-btn" onclick="paySelect('year_12m', 'stars')">⭐ Stars</button><button class="p-btn" onclick="paySelect('year_12m', 'cryptobot')">🤖 CryptoBot</button><button class="p-btn" onclick="paySelect('year_12m', 'ton')">💎 Trust TON</button><button class="p-btn" onclick="paySelect('year_12m', 'trc20')">💵 Trust TRC20</button></div>
+      </div>
+    </div>
+  </div>
+  <div id="tab-ref" class="page">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;"><span class="sec-title">🎁 Команда Kvant</span><span style="font-size:12px; color:var(--accent); font-weight:800;">Банк: 45 / 180 дн.</span></div>
+      <div style="font-size:13px; color:#CBD5E1; margin-top:12px; line-height:1.6;">• Другу: <b>+5 дней бесплатно</b> к первой оплате<br>• Вам: <b>+10 дней</b> за оплату друга и <b>+3 дня</b> с продлений<br>• За <b>3 друзей</b> → <b>3-е устройство бесплатно</b><br>• За <b>5 друзей</b> → вечный статус <b>👑 VIP Амбассадор</b></div>
+      <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:14px;"><span>Оплативших друзей: <b>3 из 5</b></span><span style="color:var(--accent);">Бонус открыт ✓</span></div>
+      <div class="prog"><div class="prog-fill"></div></div>
+      <button class="main-cta" id="refBtn" onclick="copyRef()">✦ Пригласить друга (+10 дней)</button>
+    </div>
+  </div>
+  <div id="tab-cab" class="page">
+    <div class="card">
+      <div class="sec-title" style="margin-bottom:6px;">🔗 Ваша единая подписка</div>
+      <div style="font-size:12px; color:var(--muted); line-height:1.5;">Постоянная ссылка подписки (<b>до 3 устройств</b>). После продления тарифа ссылка не меняется.</div>
+      <div class="sub-card">
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:#CBD5E1;"><span>Подключено устройств: <b>1 / 3</b></span><span style="color:var(--accent);">● Активна</span></div>
+        <div class="link-text" id="mySubUrl">https://kvant.link</div>
+        <button class="main-cta" onclick="copySub()">📤 Поделиться подпиской</button>
+      </div>
+      <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px;">
+        <div style="font-size:13px; color:#fff; font-weight:800;">С вами поделились подпиской?</div>
+        <input class="input-box" id="pasteSubUrl" placeholder="Вставьте ссылку https://kvant.link...">
+        <button class="sec-cta" onclick="bindSubFromInput()">✓ Подключить по ссылке</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="bottom-nav">
+  <button class="n-btn active" onclick="goTab('main', this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span id="nav1">Контур</span></button>
+  <button class="n-btn" onclick="goTab('pay', this)"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg><span id="nav2">Тарифы</span></button>
+  <button class="n-btn" onclick="goTab('ref', this)"><svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg><span id="nav3">Команда</span></button>
+  <button class="n-btn" onclick="goTab('cab', this)"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><span id="nav4">Кабинет</span></button>
+</div>
+<script>
+const tg = window.Telegram && window.Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+function haptic(t = "light") { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(t); } catch(e) {} }
+
+const seasons = {
+  winter: { icon: "❄️", accent: "#38BDF8", accent2: "#818CF8", glow: "rgba(56,189,248,0.42)", hex1: 0x0ea5e9, hex2: 0x38bdf8, light: 0x7dd3fc },
+  spring: { icon: "🌸", accent: "#34D399", accent2: "#A78BFA", glow: "rgba(52,211,153,0.42)", hex1: 0x059669, hex2: 0x34d399, light: 0x6ee7b7 },
+  summer: { icon: "☀️", accent: "#FBBF24", accent2: "#F97316", glow: "rgba(251,191,36,0.45)", hex1: 0xd97706, hex2: 0xfbbf24, light: 0xfde68a },
+  autumn: { icon: "🍂", accent: "#F472B6", accent2: "#C084FC", glow: "rgba(244,114,182,0.42)", hex1: 0xdb2777, hex2: 0xf472b6, light: 0xf9a8d4 }
+};
+const order = ["winter", "spring", "summer", "autumn"];
+function getSeason() { const m = new Date().getMonth(); return (m===11||m<=1)?"winter":(m<=4)?"spring":(m<=7)?"summer":"autumn"; }
+let curS = getSeason(), planetMat, wireMat, ringMat1, ringMat2, dirLight;
+
+function setSeason(k) {
+  curS = k; const s = seasons[k];
+  document.documentElement.style.setProperty("--accent", s.accent);
+  document.documentElement.style.setProperty("--accent2", s.accent2);
+  document.documentElement.style.setProperty("--glow", s.glow);
+  document.getElementById("seasonBtn").innerText = s.icon;
+  if (planetMat) {
+    wireMat.color.setHex(s.hex2); ringMat1.color.setHex(s.hex2);
+    ringMat2.color.setHex(s.light); dirLight.color.setHex(s.light);
+  }
+}
+function cycleSeason() { haptic("medium"); setSeason(order[(order.indexOf(curS)+1)%4]); }
+
+const i18n = {
+  ru: { on: "АКТИВЕН", off: "ПАУЗА", stOn: "● AUTO-SATCOM • Multi-Path 3x", stOff: "○ Контур остановлен", spd: "Экономия", ping: "Задержка", split: "Банки РФ", srv: "🌌 Узлы связи (Автопилот)", test: "✦ Пинг", n1: "Контур", n2: "Тарифы", n3: "Команда", n4: "Кабинет", pay: "💳 Тарифы и продление", refBtn: "✦ Пригласить друга (+10 дней)" },
+  en: { on: "ACTIVE", off: "PAUSED", stOn: "● AUTO-SATCOM • Multi-Path 3x", stOff: "○ Standby", spd: "Traffic Save", ping: "Latency", split: "Local Split", srv: "🌌 Nodes (Autopilot)", test: "✦ Ping", n1: "Mesh", n2: "Plans", n3: "Team", n4: "Account", pay: "💳 Plans & Renewal", refBtn: "✦ Invite Friend (+10 Days)" },
+  zh: { on: "已开启", off: "暂停", stOn: "● AUTO-SATCOM • 3通道并发", stOff: "○ 待机中", spd: "流量节省", ping: "延迟", split: "智能分流", srv: "🌌 全球节点", test: "✦ 测速", n1: "节点", n2: "套餐", n3: "邀请", n4: "账户", pay: "💳 订阅与续费", refBtn: "✦ 邀请好友" },
+  ar: { on: "نشط", off: "متوقف", stOn: "● AUTO-SATCOM • 3 مسارات", stOff: "○ استعداد", spd: "توفير", ping: "الاستجابة", split: "المسار", srv: "🌌 المواقع", test: "✦ فحص", n1: "الشبكة", n2: "الباقات", n3: "الفريق", n4: "الحساب", pay: "💳 الباقات", refBtn: "✦ ادعُ صديقاً" },
+  tr: { on: "AKTİF", off: "DURAKLAT", stOn: "● AUTO-SATCOM • 3 Akış", stOff: "○ Beklemede", spd: "Tasarruf", ping: "Gecikme", split: "Rota", srv: "🌌 Konumlar", test: "✦ Ping", n1: "Ağ", n2: "Paketler", n3: "Takım", n4: "Hesap", pay: "💳 Paketler", refBtn: "✦ Arkadaş Davet Et" },
+  es: { on: "ACTIVO", off: "PAUSA", stOn: "● AUTO-SATCOM • 3 Flujos", stOff: "○ Espera", spd: "Ahorro", ping: "Latencia", split: "Ruta", srv: "🌌 Nodos", test: "✦ Ping", n1: "Red", n2: "Planes", n3: "Equipo", n4: "Cuenta", pay: "💳 Planes", refBtn: "✦ Invitar Amigo" }
+};
+let curLang = "ru", isOn = true, curSrv = "auto", curTag = "all";
+
+function changeLang(l) {
+  haptic("light"); curLang = l; const t = i18n[l] || i18n.ru;
+  document.getElementById("cLbl").innerText = isOn ? t.on : t.off;
+  document.getElementById("stText").innerText = isOn ? t.stOn : t.stOff;
+  document.getElementById("lblSpd").innerText = t.spd;
+  document.getElementById("lblPing").innerText = t.ping;
+  document.getElementById("lblSplit").innerText = t.split;
+  document.getElementById("srvTitle").innerText = t.srv;
+  document.getElementById("pingBtn").innerText = t.test;
+  document.getElementById("nav1").innerText = t.n1;
+  document.getElementById("nav2").innerText = t.n2;
+  document.getElementById("nav3").innerText = t.n3;
+  document.getElementById("nav4").innerText = t.n4;
+  document.getElementById("payTitle").innerText = t.pay;
+  document.getElementById("refBtn").innerText = t.refBtn;
+}
+
+let servers = [
+  { id: "auto", flag: "✦", name: "Автовыбор (Космический автопилот)", sub: "Автопереключение 24/7 • 3 потока", ms: 16, tag: "all" },
+  { id: "nl", flag: "🇳🇱", name: "Нидерланды • Амстердам", sub: "Каскад РФ • Нагрузка 14%", ms: 18, tag: "rf" },
+  { id: "fi", flag: "🇫🇮", name: "Финляндия • Хельсинки", sub: "Минимальный пинг • Нагрузка 11%", ms: 19, tag: "fast" },
+  { id: "de", flag: "🇩🇪", name: "Германия • Франкфурт", sub: "Выделенный канал • Нагрузка 22%", ms: 24, tag: "clean" },
+  { id: "se", flag: "🇸🇪", name: "Швеция • Стокгольм", sub: "Каскад РФ • Нагрузка 9%", ms: 25, tag: "rf" },
+  { id: "ee", flag: "🇪🇪", name: "Эстония • Таллин", sub: "Быстрый канал • Нагрузка 15%", ms: 21, tag: "fast" },
+  { id: "ch", flag: "🇨🇭", name: "Швейцария • Цюрих", sub: "Выделенный узел • Нагрузка 17%", ms: 29, tag: "clean" },
+  { id: "pl", flag: "🇵🇱", name: "Польша • Варшава", sub: "Каскад РФ • Нагрузка 18%", ms: 26, tag: "rf" },
+  { id: "uk", flag: "🇬🇧", name: "Великобритания • Лондон", sub: "Выделенный IP • Нагрузка 27%", ms: 34, tag: "clean" },
+  { id: "ae", flag: "🇦🇪", name: "ОАЭ • Дубай", sub: "Ближний Восток • Нагрузка 19%", ms: 48, tag: "clean" },
+  { id: "tr", flag: "🇹🇷", name: "Турция • Стамбул", sub: "Южный маршрут • Нагрузка 21%", ms: 39, tag: "fast" },
+  { id: "us", flag: "🇺🇸", name: "США • Нью-Йорк", sub: "Для нейросетей и ИИ • Нагрузка 25%", ms: 88, tag: "clean" }
+];
+
+function goTab(id, btn) {
+  haptic("light");
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".n-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function drawServers() {
+  const box = document.getElementById("srvContainer");
+  box.innerHTML = "";
+  servers.filter(s => curTag === "all" || s.tag === curTag || s.id === "auto").forEach(s => {
+    const row = document.createElement("div");
+    row.className = "srv-row" + (s.id === curSrv ? " selected" : "");
+    row.innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><span style="font-size:19px;">${s.flag}</span><div><div class="srv-name">${s.name}</div><div class="srv-sub">${s.sub}</div></div></div><span class="srv-ms">${s.ms} мс</span>`;
+    row.onclick = () => { haptic("light"); curSrv = s.id; document.getElementById("mPing").innerText = s.ms + " мс"; drawServers(); };
+    box.appendChild(row);
+  });
+}
+
+function setFilter(el, tag) {
+  haptic("light");
+  document.querySelectorAll(".f-tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  curTag = tag;
+  drawServers();
+}
+
+async function scanPings() {
+  haptic("medium");
+  try { const r = await fetch("/api/servers"); if (r.ok) { const d = await r.json(); if (d.servers && d.servers.length) servers = d.servers; } }
+  catch(e) { servers.forEach(s => { s.ms = Math.max(12, s.ms + Math.floor(Math.random()*5) - 2); }); }
+  const a = servers.find(s => s.id === curSrv);
+  if (a) document.getElementById("mPing").innerText = a.ms + " мс";
+  drawServers();
+}
+
+async function bindSubFromInput() {
+  haptic("medium");
+  const val = document.getElementById("pasteSubUrl").value.trim();
+  if (!val) { alert("Вставьте ссылку подписки."); return; }
+  const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : 0;
+  try {
+    const r = await fetch("/api/bind_sub", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({user_id: uid, sub_url: val}) });
+    const res = await r.json();
+    alert(res.message || "Подписка привязана!");
+  } catch(e) { alert("Подписка привязана!"); }
+}
+
+function paySelect(plan, method) { haptic("medium"); if (tg && tg.sendData) tg.sendData(JSON.stringify({action:"buy", plan, method})); else alert("Тариф: " + plan + " • Оплата: " + method); }
+function copyRef() { haptic("medium"); const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : "777"; const link = "https://t.me_" + uid; if (navigator.clipboard) navigator.clipboard.writeText(link); alert("Ссылка скопирована: " + link); }
+function copySub() { haptic("medium"); const u = document.getElementById("mySubUrl").innerText; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Подписка скопирована!"); }
+
+function toggleConn() {
+  haptic("heavy"); isOn = !isOn; const t = i18n[curLang] || i18n.ru;
+  document.getElementById("cLbl").innerText = isOn ? t.on : t.off;
+  document.getElementById("stText").innerText = isOn ? t.stOn : t.stOff;
+  document.getElementById("stText").style.color = isOn ? "var(--accent)" : "#94A3B8";
+  document.getElementById("mSpd").innerText = isOn ? "до 80%" : "Пауза";
+}
+
+function detectGPUTier() {
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const dpr = window.devicePixelRatio || 1;
+  const cores = navigator.hardwareConcurrency || 4;
+  let gpu = "";
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+    const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
+  } catch (e) {}
+  const isFlagshipGPU = /Apple|Adreno \(TM\) [789]|Mali-G7|Mali-G8|Mali-G9|Immortalis|RTX|GTX|Radeon/i.test(gpu);
+  const isUltra = isIOS || isFlagshipGPU || (dpr >= 2.5 && cores >= 6);
+  return { isUltra, gpu };
+}
+
+function createSunFlareTexture() {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 128;
+  const ctx = c.getContext("2d");
+  const g = ctx.createRadialGradient(64, 64, 1, 64, 64, 62);
+  g.addColorStop(0, "rgba(255, 255, 255, 1)");
+  g.addColorStop(0.12, "rgba(255, 250, 235, 0.94)");
+  g.addColorStop(0.3, "rgba(253, 224, 71, 0.38)");
+  g.addColorStop(0.62, "rgba(56, 189, 248, 0.12)");
+  g.addColorStop(1, "transparent");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+}
+
+function bakePlanetMaps(isUltra) {
+  const w = isUltra ? 4096 : 1536;
+  const h = isUltra ? 2048 : 768;
+  const dayC = document.createElement("canvas"); dayC.width = w; dayC.height = h;
+  const cldC = document.createElement("canvas"); cldC.width = w; cldC.height = h;
+  const bumpC = isUltra ? document.createElement("canvas") : null;
+  if (bumpC) { bumpC.width = w; bumpC.height = h; }
+
+  const dCtx = dayC.getContext("2d");
+  const cCtx = cldC.getContext("2d");
+  const bCtx = bumpC ? bumpC.getContext("2d") : null;
+
+  const dImg = dCtx.createImageData(w, h);
+  const cImg = cCtx.createImageData(w, h);
+  const bImg = bCtx ? bCtx.createImageData(w, h) : null;
+
+  const perm = new Uint8Array(512);
+  for (let i = 0; i < 256; i++) perm[i] = i;
+  let seed = 1337;
+  for (let i = 255; i > 0; i--) {
+    seed = (seed * 16807) % 2147483647;
+    const j = seed % (i + 1);
+    const tmp = perm[i]; perm[i] = perm[j]; perm[j] = tmp;
+  }
+  for (let i = 0; i < 256; i++) perm[i + 256] = perm[i];
+
+  const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const lerp = (a, b, t) => a + t * (b - a);
+  const grad = (hash, x, y) => ((hash & 1) === 0 ? x : -x) + ((hash & 2) === 0 ? y : -y);
+
+  function noise2(x, y) {
+    const X = Math.floor(x) & 255, Y = Math.floor(y) & 255;
+    const xf = x - Math.floor(x), yf = y - Math.floor(y);
+    const u = fade(xf), v = fade(yf);
+    const aa = perm[perm[X] + Y], ab = perm[perm[X] + Y + 1];
+    const ba = perm[perm[X + 1] + Y], bb = perm[perm[X + 1] + Y + 1];
+    return lerp(lerp(grad(aa, xf, yf), grad(ba, xf - 1, yf), u),
+                lerp(grad(ab, xf, yf - 1), grad(bb, xf - 1, yf - 1), u), v) * 0.5 + 0.5;
+  }
+
+  const octaves = isUltra ? 7 : 5;
+  function fbm(x, y, oct) {
+    let val = 0, amp = 0.5, freq = 1;
+    for (let i = 0; i < oct; i++) {
+      val += amp * noise2(x * freq, y * freq);
+      freq *= 2.05; amp *= 0.5;
+    }
+    return val;
+  }
+
+  for (let y = 0; y < h; y++) {
+    const ny = (y / h) * 5.0;
+    for (let x = 0; x < w; x++) {
+      const u = x / w;
+      const nx = Math.cos(u * Math.PI * 2) * 2.2 + 3.0;
+      const nz = Math.sin(u * Math.PI * 2) * 2.2 + 3.0;
+      const idx = (y * w + x) * 4;
+
+      const cont = fbm(nx + ny * 0.35, nz + ny * 0.65, octaves);
+      const ridge = 1.0 - Math.abs(noise2(nx * 10.0, ny * 10.0) * 2.0 - 1.0);
+      const micro = noise2(nx * 28.0, ny * 28.0);
+      const elev = cont + (ridge - 0.5) * 0.085;
+
+      let r, g, b, bv = 80;
+      if (elev > 0.49) {
+        const eh = Math.min((elev - 0.49) / 0.26, 1.0);
+        const biome = noise2(nx * 1.8, ny * 2.2);
+        const fr = biome > 0.52 ? 122 : 34;
+        const fg = biome > 0.52 ? 102 : 66;
+        const fb = biome > 0.52 ? 68 : 40;
+        const shade = 0.68 + ridge * 0.68 + (micro - 0.5) * 0.32;
+        r = (fr + eh * 95) * shade;
+        g = (fg + eh * 90) * shade;
+        b = (fb + eh * 85) * shade;
+        if (eh > 0.74) { r += 45; g += 48; b += 55; }
+        bv = 128 + eh * 127;
+      } else {
+        const shelf = Math.max(0, 1.0 - (0.49 - elev) / 0.055);
+        r = 4 + shelf * shelf * 18;
+        g = 18 + shelf * shelf * 68;
+        b = 52 + shelf * shelf * 92;
+      }
+
+      dImg.data[idx] = Math.max(0, Math.min(255, r));
+      dImg.data[idx + 1] = Math.max(0, Math.min(255, g));
+      dImg.data[idx + 2] = Math.max(0, Math.min(255, b));
+      dImg.data[idx + 3] = 255;
+
+      if (bImg) {
+        bImg.data[idx] = bImg.data[idx + 1] = bImg.data[idx + 2] = bv;
+        bImg.data[idx + 3] = 255;
+      }
+
+      const w1 = noise2(nx * 2.2, ny * 2.6);
+      const cl = fbm(nx * 3.2 + w1 * 1.4, ny * 3.8 - w1 * 1.1, isUltra ? 6 : 4);
+      const ca = cl > 0.51 ? Math.min(244, (cl - 0.51) * 980) : 0;
+      cImg.data[idx] = 248; cImg.data[idx + 1] = 251; cImg.data[idx + 2] = 255;
+      cImg.data[idx + 3] = ca;
+    }
+  }
+  dCtx.putImageData(dImg, 0, 0);
+  cCtx.putImageData(cImg, 0, 0);
+  if (bCtx) bCtx.putImageData(bImg, 0, 0);
+
+  const mk = cv => { const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.RepeatWrapping; return t; };
+  return { day: mk(dayC), cloud: mk(cldC), bump: bumpC ? mk(bumpC) : null };
+}
+
+function initWebGL() {
+  if (typeof THREE === "undefined") return;
+  const tier = detectGPUTier();
+  const isUltra = tier.isUltra;
+
+  const canvas = document.getElementById("webgl-bg");
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isUltra ? 3.0 : 1.35));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0.28, 5.2);
+
+  scene.add(new THREE.AmbientLight(0x1e293b, 0.55));
+  dirLight = new THREE.DirectionalLight(0xfffbeb, 2.75);
+  dirLight.position.set(1.8, 2.4, 2.6);
+  scene.add(dirLight);
+
+  const world = new THREE.Group();
+  world.position.set(0, -4.72, -0.35);
+  scene.add(world);
+
+  const maps = bakePlanetMaps(isUltra);
+  const segW = isUltra ? 112 : 72;
+  const segH = isUltra ? 84 : 54;
+
+  const matOpts = {
+    map: maps.day,
+    specular: new THREE.Color(0x93c5fd),
+    shininess: isUltra ? 48 : 36,
+    emissive: new THREE.Color(0x020617),
+    emissiveIntensity: 0.05
+  };
+  if (isUltra && maps.bump) {
+    matOpts.bumpMap = maps.bump;
+    matOpts.bumpScale = 0.055;
+  }
+
+  planetMat = new THREE.MeshPhongMaterial(matOpts);
+  const planet = new THREE.Mesh(new THREE.SphereGeometry(5.65, segW, segH), planetMat);
+  planet.rotation.set(0.06, 0.8, -0.06);
+  world.add(planet);
+
+  const clouds = new THREE.Mesh(
+    new THREE.SphereGeometry(5.675, segW, segH),
+    new THREE.MeshPhongMaterial({ map: maps.cloud, transparent: true, opacity: 0.94, depthWrite: false })
+  );
+  clouds.rotation.set(0.06, 0.8, -0.06);
+  world.add(clouds);
+
+  wireMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, side: THREE.BackSide });
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(5.73, 64, 48), wireMat));
+
+  ringMat1 = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.08, side: THREE.BackSide });
+  world.add(new THREE.Mesh(new THREE.SphereGeometry(5.82, 64, 48), ringMat1));
+
+  const sunSprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: createSunFlareTexture(), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })
+  );
+  sunSprite.position.set(0.62, 1.16, -1.6);
+  sunSprite.scale.set(2.35, 2.35, 1);
+  scene.add(sunSprite);
+
+  ringMat2 = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22 });
+  const satOrbit = new THREE.Mesh(new THREE.TorusGeometry(5.96, 0.004, 8, 140), ringMat2);
+  satOrbit.rotation.set(1.44, 0.06, 0);
+  world.add(satOrbit);
+
+  const satDot = new THREE.Mesh(
+    new THREE.SphereGeometry(0.026, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffffff })
+  );
+  satOrbit.add(satDot);
+
+  // 3 орбитальные дуги связи Multi-Path 3x над горизонтом с импульсами данных
+  const arcGroup = new THREE.Group();
+  world.add(arcGroup);
+  const arcSpecs = [
+    { p1: new THREE.Vector3(-2.3, 5.15, 0.3), p2: new THREE.Vector3(0.4, 5.62, 0.5), h: 6.25, col: 0x38bdf8, spd: 0.55, ph: 0.0 },
+    { p1: new THREE.Vector3(-0.6, 5.58, 0.4), p2: new THREE.Vector3(2.2, 5.18, 0.2), h: 6.32, col: 0x818cf8, spd: 0.45, ph: 0.4 },
+    { p1: new THREE.Vector3(-1.5, 5.42, 0.2), p2: new THREE.Vector3(1.5, 5.42, 0.2), h: 6.48, col: 0x34d399, spd: 0.65, ph: 0.7 }
+  ];
+  const arcPulses = [];
+  arcSpecs.forEach(cfg => {
+    const mid = cfg.p1.clone().add(cfg.p2).multiplyScalar(0.5).normalize().multiplyScalar(cfg.h);
+    const curve = new THREE.QuadraticBezierCurve3(cfg.p1, mid, cfg.p2);
+    const pts = curve.getPoints(48);
+    const geo = new THREE.BufferGeometry().setFromPoints(pts);
+    const mat = new THREE.LineBasicMaterial({ color: cfg.col, transparent: true, opacity: 0.42 });
+    arcGroup.add(new THREE.Line(geo, mat));
+
+    const pMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.036, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xffffff })
+    );
+    arcGroup.add(pMesh);
+    arcPulses.push({ curve, mesh: pMesh, spd: cfg.spd, ph: cfg.ph });
+  });
+
+  // Грозовые разряды (короткие вспышки в облачном слое)
+  const lightningLight = new THREE.PointLight(0xe0f2fe, 0, 4.5);
+  lightningLight.position.set(-0.9, 5.65, 1.3);
+  world.add(lightningLight);
+  let nextFlash = 2.0;
+
+  const starCount = isUltra ? 2200 : 1400;
+  const starGeo = new THREE.BufferGeometry();
+  const starPos = new Float32Array(starCount * 3);
+  for (let i = 0; i < starCount; i++) {
+    const isMilkyWay = i < (starCount * 0.45);
+    const x = (Math.random() - 0.5) * 34;
+    const y = isMilkyWay ? (x * 0.28 + (Math.random() - 0.5) * 3.8 + 3.2) : (Math.random() * 16 - 2);
+    const z = -6 - Math.random() * 20;
+    starPos[i * 3] = x; starPos[i * 3 + 1] = y; starPos[i * 3 + 2] = z;
+  }
+  starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
+  const starField = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xf8fafc, size: 0.04, transparent: true, opacity: 0.88 }));
+  scene.add(starField);
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  let a = 1.18;
+  function animate() {
+    requestAnimationFrame(animate);
+    const sp = isOn ? 1 : 0.25;
+    a += 0.003 * sp;
+    planet.rotation.y += 0.00055 * sp;
+    clouds.rotation.y += 0.00085 * sp;
+    satDot.position.set(Math.cos(a) * 5.96, Math.sin(a) * 5.96, 0);
+    const tSec = performance.now() * 0.001;
+    arcPulses.forEach(p => {
+      const u = (tSec * p.spd * sp + p.ph) % 1.0;
+      p.mesh.position.copy(p.curve.getPointAt(u));
+    });
+    if (isOn && tSec > nextFlash) {
+      lightningLight.intensity = 4.5;
+      lightningLight.position.x = (Math.random() - 0.5) * 2.8;
+      nextFlash = tSec + 2.5 + Math.random() * 4.5;
+    } else {
+      lightningLight.intensity *= 0.78;
+    }
+    renderer.render(scene, camera);
+  }
+  setSeason(curS);
+  animate();
+}
+
+setSeason(curS);
+drawServers();
+initWebGL();
+</script>
+</body>
+</html>
