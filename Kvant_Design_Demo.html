@@ -9,7 +9,7 @@
 <style>
   :root { --safe-top: env(safe-area-inset-top, 10px); --safe-bottom: env(safe-area-inset-bottom, 14px); }
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
-  html, body { width:100%; height:100%; overflow:hidden; background:#03060d; color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif; }
+  html, body { width:100%; height:100%; overflow:hidden; background:#03060d; color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"PingFang SC","Noto Sans CJK SC",sans-serif; }
   #gl { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
   .vignette { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle at 50% 38%, rgba(3,6,13,0.05) 26%, rgba(3,6,13,0.74) 80%, rgba(2,4,10,0.96) 100%); }
   .ui { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:calc(var(--safe-top) + 8px) 14px calc(var(--safe-bottom) + 78px); overflow-y:auto; -webkit-overflow-scrolling:touch; }
@@ -401,7 +401,8 @@ const m = new Date().getMonth();
 let curSeason = (m === 11 || m <= 1) ? 0 : (m <= 4 ? 1 : (m <= 7 ? 2 : 3));
 const rawLang = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru").slice(0,2).toLowerCase();
 let curLang = localStorage.getItem("kvant_lang") || (LANGS.includes(rawLang) ? rawLang : "ru");
-function applyUIState() {
+function applyUIState()
+  document.documentElement.dir = (curLang === "ar") ? "rtl" : "ltr"; {
   uniforms.uSeason.value = SEASONS[curSeason].val;
   const sb = document.getElementById("seasonBtn"), lb = document.getElementById("langBtn");
   if (sb) sb.textContent = SEASONS[curSeason][curLang];
@@ -423,8 +424,10 @@ function applyUIState() {
   ["nodes","tariffs","team","profile"].forEach(k => { const el = document.getElementById("lbl-"+k); if (el) el.textContent = d[k]; });
   const pb = document.getElementById("pingBtn"); if (pb) pb.textContent = d.pbtn;
 }
-function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
-function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
+function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState()
+  document.documentElement.dir = (curLang === "ar") ? "rtl" : "ltr";; haptic("light"); }
+function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState()
+  document.documentElement.dir = (curLang === "ar") ? "rtl" : "ltr";; haptic("light"); }
 
 let rafId = null;
 let lastTs = performance.now();
@@ -447,7 +450,8 @@ function releaseWebGL() {
 
 function resumeWebGL() {
   uniforms.uTexMix.value = uniforms.uHasDay.value = uniforms.uHasNight.value = uniforms.uHasClouds.value = 0.0;
-  applyUIState();
+  applyUIState()
+  document.documentElement.dir = (curLang === "ar") ? "rtl" : "ltr";;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
