@@ -44,7 +44,8 @@
   .status-pill { font-size: 11px; font-weight: 700; color: var(--accent); background: rgba(8,12,24,0.75); border: 1px solid rgba(255,255,255,0.14); padding: 5px 13px; border-radius: 99px; box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
   .hero-hud { text-align: center; background: radial-gradient(circle, rgba(6,10,22,0.72) 0%, transparent 75%); padding: 14px 28px; border-radius: 99px; }
   .days-big { font-size: 32px; font-weight: 900; color: #fff; text-shadow: 0 2px 18px var(--glow); letter-spacing: -0.5px; }
-  .core-sub { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 1.4px; margin-top: 2px; }
+  #webgl-bg { transform: translateZ(0); will-change: transform; }
+  .core-sub { display: inline-block; margin-top: 6px; padding: 4px 14px; border-radius: 99px; background: rgba(3, 7, 18, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(56, 189, 248, 0.38); box-shadow: 0 4px 16px rgba(0,0,0,0.55); font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 1.4px; margin-top: 2px; }
   .card {
     background: linear-gradient(165deg, rgba(18,26,48,0.86), rgba(9,13,26,0.93));
     border: 1px solid rgba(255,255,255,0.13); border-radius: 24px; padding: 15px; margin-bottom: 12px;
@@ -334,9 +335,9 @@ async function bindSubFromInput() {
 
 function paySelect(plan, method) { haptic("medium"); if (tg && tg.sendData) tg.sendData(JSON.stringify({action:"buy", plan, method})); else alert("Тариф: " + plan + " • Оплата: " + method); }
 function copyRef() { haptic("medium"); const uid = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user.id : "777"; const link = "https://t.me_" + uid; if (navigator.clipboard) navigator.clipboard.writeText(link); alert("Ссылка скопирована: " + link); }
-function copySub() { haptic("medium"); const u = document.getElementById("mySubUrl").innerText; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Подписка скопирована!"); }
+function copySub() { triggerHaptic('success'); haptic("medium"); const u = document.getElementById("mySubUrl").innerText; if (navigator.clipboard) navigator.clipboard.writeText(u); alert("Подписка скопирована!"); }
 
-function toggleConn() {
+function toggleConn() { triggerHaptic('medium');
   haptic("heavy"); isOn = !isOn; const t = i18n[curLang] || i18n.ru;
   document.getElementById("cLbl").innerText = isOn ? t.on : t.off;
   document.getElementById("stText").innerText = isOn ? t.stOn : t.stOff;
@@ -344,21 +345,78 @@ function toggleConn() {
   document.getElementById("mSpd").innerText = isOn ? "SATCOM / 3G" : "Пауза";
 }
 
+function initTelegramNative() {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  try {
+    tg.ready();
+    tg.expand();
+    if (typeof tg.disableVerticalSwipes === "function") tg.disableVerticalSwipes();
+    if (typeof tg.isVersionAtLeast === "function" && tg.isVersionAtLeast("8.0") && typeof tg.requestFullscreen === "function") {
+      tg.requestFullscreen();
+    }
+    const syncVh = () => {
+      const vh = tg.viewportStableHeight || tg.viewportHeight || window.innerHeight;
+      document.documentElement.style.height = vh + "px";
+      document.body.style.height = vh + "px";
+    };
+    syncVh();
+    if (typeof tg.onEvent === "function") tg.onEvent("viewportChanged", syncVh);
+  } catch (e) {}
+}
+
+function triggerHaptic(kind = "light") {
+  const hf = window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.HapticFeedback;
+  if (!hf) return;
+  try {
+    if (kind === "select") hf.selectionChanged();
+    else if (kind === "success") hf.notificationOccurred("success");
+    else hf.impactOccurred(kind);
+  } catch (e) {}
+}
+
+function runMicroWebGLBenchmark() {
+  try {
+    const c = document.createElement("canvas");
+    c.width = 256; c.height = 256;
+    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+    if (!gl) return 30;
+    const t0 = performance.now();
+    let draws = 0;
+    while (performance.now() - t0 < 150) {
+      gl.clearColor(0.02, 0.05, 0.12, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      draws++;
+    }
+    gl.finish();
+    const dt = Math.max(1, performance.now() - t0);
+    // Нормируем пропускную способность draw calls в эквивалент FPS
+    return Math.min(120, Math.round((draws / dt) * 18));
+  } catch (e) {
+    return 45;
+  }
+}
+
 function detectGPUTier() {
   const ua = navigator.userAgent || "";
   const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const dpr = window.devicePixelRatio || 1;
   const cores = navigator.hardwareConcurrency || 4;
-  let gpu = "";
-  try {
-    const c = document.createElement("canvas");
-    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
-    const dbg = gl && gl.getExtension("WEBGL_debug_renderer_info");
-    gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : "";
-  } catch (e) {}
-  const isFlagshipGPU = /Apple|Adreno \(TM\) [789]|Mali-G7|Mali-G8|Mali-G9|Immortalis|RTX|GTX|Radeon/i.test(gpu);
-  const isUltra = isIOS || isFlagshipGPU || (dpr >= 2.5 && cores >= 6);
-  return { isUltra, gpu };
+  const pixels = screen.width * screen.height * dpr * dpr;
+  const benchFps = runMicroWebGLBenchmark();
+
+  let highSignals = 0;
+  if (dpr >= 3) highSignals++;
+  if (pixels > 3000000) highSignals++;
+  if (cores >= 6) highSignals++;
+  if (isIOS && dpr >= 3) highSignals++;
+
+  let level = "medium";
+  if (highSignals >= 2 && benchFps >= 50) level = "ultra";
+  else if (highSignals >= 1 || benchFps >= 40) level = "high";
+
+  console.log("[KVANT-GPU] tier=" + level + " signals=" + highSignals + " benchFps=" + benchFps + " dpr=" + dpr);
+  return { level, isUltra: level === "ultra", isHigh: level === "high", benchFps };
 }
 
 function createSunFlareTexture() {
@@ -489,7 +547,7 @@ function initWebGL() {
 
   const canvas = document.getElementById("webgl-bg");
   const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isUltra ? 3.0 : 1.35));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.level === 'ultra' ? 2.0 : (tier.level === 'high' ? 1.65 : 1.25)));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scene = new THREE.Scene();
@@ -608,13 +666,46 @@ function initWebGL() {
     renderer.setSize(window.innerWidth, window.innerHeight);
   });
 
+  // P1: Объёмное Fresnel-свечение атмосферы Земли для режима Ultra
+  if (tier.level === "ultra" && typeof THREE !== "undefined") {
+    try {
+      const fresnelMat = new THREE.ShaderMaterial({
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        side: THREE.BackSide,
+        depthWrite: false,
+        uniforms: { glowColor: { value: new THREE.Color(0x38bdf8) } },
+        vertexShader: "varying vec3 vNormal; varying vec3 vViewPos; void main(){ vNormal = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vViewPos = -mv.xyz; gl_Position = projectionMatrix * mv; }",
+        fragmentShader: "uniform vec3 glowColor; varying vec3 vNormal; varying vec3 vViewPos; void main(){ float viewDot = dot(normalize(vNormal), normalize(vViewPos)); float rim = pow(clamp(0.72 + viewDot, 0.0, 1.0), 3.6); gl_FragColor = vec4(glowColor, rim * 0.85); }"
+      });
+      const atmoRim = new THREE.Mesh(new THREE.SphereGeometry(5.36, 48, 48), fresnelMat);
+      world.add(atmoRim);
+    } catch (e) {}
+  }
+
   let a = 1.18;
+  let fpsFrames = 0;
+  let fpsWindowStart = performance.now();
+  let currentTier = tier.level;
+
   function animate() {
     requestAnimationFrame(animate);
+    fpsFrames++;
+    const nowMs = performance.now();
+    if (nowMs - fpsWindowStart >= 5000) {
+      const avgFps = (fpsFrames * 1000) / (nowMs - fpsWindowStart);
+      if (currentTier === "ultra" && avgFps < 40) {
+        currentTier = "high";
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        console.warn("[KVANT-GPU] Thermal guard: FPS=" + avgFps.toFixed(1) + " -> auto-downgrade to high");
+      }
+      fpsFrames = 0;
+      fpsWindowStart = nowMs;
+    }
     const sp = isOn ? 1 : 0.25;
     a += 0.003 * sp;
     planet.rotation.y += 0.00055 * sp;
-    clouds.rotation.y += 0.00085 * sp;
+    clouds.rotation.y += (currentTier === 'ultra' ? 0.0012 : 0.00085) * sp;
     satDot.position.set(Math.cos(a) * 5.96, Math.sin(a) * 5.96, 0);
     const tSec = performance.now() * 0.001;
     arcPulses.forEach(p => {
@@ -637,6 +728,7 @@ function initWebGL() {
 setSeason(curS);
 drawServers();
 scanPings();
+initTelegramNative();
 initWebGL();
 </script>
 </body>
