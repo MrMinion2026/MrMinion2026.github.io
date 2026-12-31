@@ -401,8 +401,7 @@ const m = new Date().getMonth();
 let curSeason = (m === 11 || m <= 1) ? 0 : (m <= 4 ? 1 : (m <= 7 ? 2 : 3));
 const rawLang = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru").slice(0,2).toLowerCase();
 let curLang = localStorage.getItem("kvant_lang") || (LANGS.includes(rawLang) ? rawLang : "ru");
-function applyUIState()
-  document.documentElement.dir = (curLang === "ar") ? "rtl" : "ltr"; {
+function applyUIState() {
   uniforms.uSeason.value = SEASONS[curSeason].val;
   const sb = document.getElementById("seasonBtn"), lb = document.getElementById("langBtn");
   if (sb) sb.textContent = SEASONS[curSeason][curLang];
