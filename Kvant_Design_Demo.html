@@ -17,7 +17,7 @@
   .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.95rem; }
   .dot { width:8px; height:8px; border-radius:50%; background:#38bdf8; box-shadow:0 0 10px #38bdf8; }
   .pill { display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.85); border:1px solid rgba(148,163,184,0.24); border-radius:999px; padding:5px 11px; font-size:0.78rem; color:#e2e8f0; }
-  .hero { text-align:center; margin:14px auto 10px; padding:14px 22px; border-radius:22px; background:radial-gradient(ellipse at center, rgba(3,7,18,0.76) 0%, rgba(3,7,18,0.48) 68%, rgba(3,7,18,0) 100%); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); max-width:320px; }
+  .hero { text-align:center; margin:10px auto 6px; padding:14px 24px; border-radius:50%; background:radial-gradient(ellipse at center, rgba(3,6,13,0.84) 0%, rgba(3,6,13,0.52) 55%, rgba(3,6,13,0) 78%); max-width:300px; }
   .days { font-size:2.5rem; font-weight:800; letter-spacing:-0.03em; text-shadow:0 2px 16px rgba(0,0,0,0.9); }
   .status { display:inline-block; margin-top:4px; padding:3px 12px; border-radius:999px; background:rgba(16,185,129,0.22); border:1px solid rgba(52,211,153,0.45); color:#6ee7b7; font-size:0.74rem; font-weight:700; letter-spacing:0.08em; }
   .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:rgba(9,14,26,0.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(148,163,184,0.18); border-radius:18px; padding:12px 8px; text-align:center; }
@@ -37,7 +37,7 @@
   <div>
     <div class="topbar">
       <div class="brand"><span class="dot"></span>KVANT Shield</div>
-      <div class="pill" id="renderBadge">ISS 2K • RU</div>
+      <div style="display:flex;gap:5px;"><div class="pill" id="seasonBtn" onclick="cycleSeason()">❄️ Зима</div><div class="pill" id="langBtn" onclick="toggleLang()">RU</div></div>
       <div class="pill" style="border-color:rgba(250,204,21,0.4);color:#fde047;">👑 38 дн.</div>
     </div>
     <div style="text-align:center;margin-top:8px;"><span class="pill">🔵 AUTO-SATCOM • Multi-Path 3x</span></div>
@@ -62,9 +62,23 @@
         <div><div style="font-size:0.85rem;font-weight:700;">Автовыбор (Космический автопилот)</div><div style="font-size:0.73rem;color:#94a3b8;">Автопереключение 24/7 • 3 потока</div></div>
         <span class="pill" style="color:#38bdf8;font-weight:700;">16 мс</span>
       </div>
-      <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
-        <div><div style="font-size:0.85rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.73rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
-        <span class="pill">18 мс</span>
+      <div style="max-height:142px;overflow-y:auto;padding-right:2px;-webkit-overflow-scrolling:touch;">
+        <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
+          <div><div style="font-size:0.85rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.73rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
+          <span class="pill">18 мс</span>
+        </div>
+        <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
+          <div><div style="font-size:0.85rem;font-weight:600;">🇩🇪 Германия • Франкфурт</div><div style="font-size:0.73rem;color:#94a3b8;">Каскад РФ • Нагрузка 19%</div></div>
+          <span class="pill">21 мс</span>
+        </div>
+        <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
+          <div><div style="font-size:0.85rem;font-weight:600;">🇫🇮 Финляндия • Хельсинки</div><div style="font-size:0.73rem;color:#94a3b8;">Северный мост • Нагрузка 11%</div></div>
+          <span class="pill">14 мс</span>
+        </div>
+        <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
+          <div><div style="font-size:0.85rem;font-weight:600;">🇸🇬 Сингапур • Азия</div><div style="font-size:0.73rem;color:#94a3b8;">Резерв SATCOM • Нагрузка 22%</div></div>
+          <span class="pill">68 мс</span>
+        </div>
       </div>
     </div>
   </div>
@@ -160,7 +174,7 @@ function updateCam() {
 updateCam();
 
 const uniforms = {
-  uTime: { value: 0 },
+  uTime: { value: 0 }, uSeason: { value: 0.0 },
   uTexMix: { value: 0.0 },
   uHasDay: { value: 0.0 },
   uHasNight: { value: 0.0 },
@@ -185,7 +199,7 @@ const earthMat = new THREE.ShaderMaterial({
     }
   `,
   fragmentShader: `
-    uniform float uTime, uTexMix, uHasDay, uHasNight, uHasClouds;
+    uniform float uTime, uSeason, uTexMix, uHasDay, uHasNight, uHasClouds;
     uniform sampler2D uDayMap, uNightMap, uCloudMap;
     uniform vec3 uSunDir;
     varying vec2 vUv;
@@ -211,7 +225,7 @@ const earthMat = new THREE.ShaderMaterial({
       vec2 uvDay = vec2(vUv.x + uTime * 0.004, vUv.y);
       vec2 uvCloud = vec2(vUv.x + uTime * 0.0065, vUv.y);
 
-      vec3 texDay = uHasDay > 0.5 ? texture2D(uDayMap, uvDay).rgb : procDay;
+      vec2 d = vec2(0.0007, 0.0014); vec3 texDay = uHasDay > 0.5 ? (texture2D(uDayMap, uvDay).rgb + texture2D(uDayMap, uvDay + vec2(d.x, 0.0)).rgb + texture2D(uDayMap, uvDay + vec2(0.0, d.y)).rgb + texture2D(uDayMap, uvDay + d).rgb) * 0.25 : procDay;
       vec3 texNight = uHasNight > 0.5 ? texture2D(uNightMap, uvDay).rgb : procNight;
       float cloud = uHasClouds > 0.5 ? texture2D(uCloudMap, uvCloud).r : smoothstep(0.55, 0.82, n) * 0.45;
 
@@ -222,6 +236,18 @@ const earthMat = new THREE.ShaderMaterial({
       dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
       dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.68 * uTexMix);
 
+      float lat = abs(vUv.y - 0.5) * 2.0;
+      if (uSeason < 0.5) {
+        float snow = smoothstep(0.36, 0.58, lat) * (1.0 - cloud * 0.4);
+        dayCol = mix(dayCol, vec3(0.86, 0.91, 0.97), snow * 0.62);
+      } else if (uSeason < 1.5) {
+        dayCol *= vec3(0.95, 1.06, 0.96);
+      } else if (uSeason < 2.5) {
+        dayCol *= vec3(1.04, 1.02, 0.96);
+      } else {
+        float aut = smoothstep(0.28, 0.65, lat);
+        dayCol = mix(dayCol, dayCol * vec3(1.16, 0.94, 0.76), aut * 0.65);
+      }
       vec3 col = mix(nightCol * 1.35, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
       col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 3.2) * (0.35 + 0.65 * dayFactor);
       gl_FragColor = vec4(col, 1.0);
@@ -351,6 +377,47 @@ window.addEventListener("resize", () => {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
 });
+
+
+const SEASONS = [
+  { ru: "❄️ Зима", en: "❄️ Winter", val: 0.0 },
+  { ru: "🌱 Весна", en: "🌱 Spring", val: 1.0 },
+  { ru: "☀️ Лето", en: "☀️ Summer", val: 2.0 },
+  { ru: "🍂 Осень", en: "🍂 Autumn", val: 3.0 }
+];
+const m = new Date().getMonth();
+let curSeason = (m === 11 || m <= 1) ? 0 : (m <= 4 ? 1 : (m <= 7 ? 2 : 3));
+const sysLang = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru";
+let curLang = localStorage.getItem("kvant_lang") || (sysLang.toLowerCase().startsWith("ru") ? "ru" : "en");
+
+const I18N = {
+  ru: { status: "АКТИВЕН", days: "38 дн.", mode: "Режим связи", ping: "Задержка", banks: "Банки РФ", direct: "Напрямую", t0: "Контур", t1: "Тарифы", t2: "Команда", t3: "Кабинет" },
+  en: { status: "ACTIVE", days: "38 d.", mode: "Link Mode", ping: "Latency", banks: "RU Banks", direct: "Direct", t0: "Grid", t1: "Plans", t2: "Team", t3: "Account" }
+};
+
+function applyUIState() {
+  uniforms.uSeason.value = SEASONS[curSeason].val;
+  const sb = document.getElementById("seasonBtn"), lb = document.getElementById("langBtn");
+  if (sb) sb.textContent = SEASONS[curSeason][curLang];
+  if (lb) lb.textContent = curLang.toUpperCase();
+  const d = I18N[curLang];
+  const st = document.querySelector(".status"); if (st) st.textContent = d.status;
+  const dy = document.querySelector(".days"); if (dy) dy.textContent = d.days;
+  const lbls = document.querySelectorAll(".st-lbl");
+  if (lbls[0]) lbls[0].textContent = d.mode;
+  if (lbls[1]) lbls[1].textContent = d.ping;
+  if (lbls[2]) lbls[2].textContent = d.banks;
+  const vals = document.querySelectorAll(".st-val");
+  if (vals[2]) vals[2].textContent = d.direct;
+  const tabs = document.querySelectorAll(".tab");
+  if (tabs[0]) tabs[0].innerHTML = "🌐<br>" + d.t0;
+  if (tabs[1]) tabs[1].innerHTML = "💳<br>" + d.t1;
+  if (tabs[2]) tabs[2].innerHTML = "🎁<br>" + d.t2;
+  if (tabs[3]) tabs[3].innerHTML = "👤<br>" + d.t3;
+}
+function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
+function toggleLang() { curLang = (curLang === "ru") ? "en" : "ru"; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
+applyUIState();
 
 resumeWebGL();
 </script>
