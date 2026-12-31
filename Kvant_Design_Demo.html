@@ -11,22 +11,22 @@
   * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
   html, body { width:100%; height:100%; overflow:hidden; background:#03060d; color:#f8fafc; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif; }
   #gl { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
-  .vignette { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle at 50% 42%, rgba(3,6,13,0.08) 28%, rgba(3,6,13,0.72) 82%, rgba(2,4,10,0.94) 100%); }
-  .ui { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 74px); overflow-y:auto; }
-  .topbar { display:flex; align-items:center; justify-content:space-between; background:rgba(10,16,30,0.68); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(56,189,248,0.22); border-radius:20px; padding:10px 14px; }
+  .vignette { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle at 50% 42%, rgba(3,6,13,0.06) 28%, rgba(3,6,13,0.72) 82%, rgba(2,4,10,0.95) 100%); }
+  .ui { position:relative; z-index:2; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:calc(var(--safe-top) + 8px) 16px calc(var(--safe-bottom) + 78px); overflow-y:auto; }
+  .topbar { display:flex; align-items:center; justify-content:space-between; background:rgba(10,16,30,0.72); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(56,189,248,0.22); border-radius:20px; padding:10px 14px; }
   .brand { display:flex; align-items:center; gap:8px; font-weight:700; font-size:0.95rem; }
   .dot { width:8px; height:8px; border-radius:50%; background:#38bdf8; box-shadow:0 0 10px #38bdf8; }
-  .pill { display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.82); border:1px solid rgba(148,163,184,0.22); border-radius:999px; padding:5px 11px; font-size:0.78rem; color:#e2e8f0; }
-  .hero { text-align:center; margin:16px auto 12px; padding:16px 22px; border-radius:22px; background:radial-gradient(ellipse at center, rgba(3,7,18,0.74) 0%, rgba(3,7,18,0.46) 68%, rgba(3,7,18,0) 100%); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); max-width:320px; }
-  .days { font-size:2.6rem; font-weight:800; letter-spacing:-0.03em; text-shadow:0 2px 16px rgba(0,0,0,0.9); }
+  .pill { display:inline-flex; align-items:center; gap:6px; background:rgba(15,23,42,0.85); border:1px solid rgba(148,163,184,0.24); border-radius:999px; padding:5px 11px; font-size:0.78rem; color:#e2e8f0; }
+  .hero { text-align:center; margin:14px auto 10px; padding:14px 22px; border-radius:22px; background:radial-gradient(ellipse at center, rgba(3,7,18,0.76) 0%, rgba(3,7,18,0.48) 68%, rgba(3,7,18,0) 100%); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); max-width:320px; }
+  .days { font-size:2.5rem; font-weight:800; letter-spacing:-0.03em; text-shadow:0 2px 16px rgba(0,0,0,0.9); }
   .status { display:inline-block; margin-top:4px; padding:3px 12px; border-radius:999px; background:rgba(16,185,129,0.22); border:1px solid rgba(52,211,153,0.45); color:#6ee7b7; font-size:0.74rem; font-weight:700; letter-spacing:0.08em; }
-  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:rgba(9,14,26,0.74); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(148,163,184,0.18); border-radius:18px; padding:12px 8px; text-align:center; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; background:rgba(9,14,26,0.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(148,163,184,0.18); border-radius:18px; padding:12px 8px; text-align:center; }
   .st-lbl { font-size:0.7rem; color:#94a3b8; margin-bottom:4px; }
-  .st-val { font-size:0.88rem; font-weight:700; color:#f8fafc; }
-  .panel { margin-top:12px; background:rgba(9,14,26,0.78); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(56,189,248,0.2); border-radius:20px; padding:14px; }
-  .node { display:flex; align-items:center; justify-content:space-between; padding:11px 12px; border-radius:14px; background:rgba(15,23,42,0.78); border:1px solid rgba(56,189,248,0.35); margin-top:8px; cursor:pointer; }
-  .tabbar { position:fixed; left:12px; right:12px; bottom:calc(var(--safe-bottom) + 6px); z-index:5; display:grid; grid-template-columns:repeat(4,1fr); background:rgba(9,14,26,0.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(148,163,184,0.2); border-radius:20px; padding:8px 4px; }
-  .tab { text-align:center; font-size:0.74rem; color:#94a3b8; padding:4px 0; cursor:pointer; }
+  .st-val { font-size:0.86rem; font-weight:700; color:#f8fafc; }
+  .panel { margin-top:10px; background:rgba(9,14,26,0.82); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border:1px solid rgba(56,189,248,0.22); border-radius:20px; padding:14px; }
+  .node { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:14px; background:rgba(15,23,42,0.82); border:1px solid rgba(56,189,248,0.32); margin-top:8px; cursor:pointer; }
+  .tabbar { position:fixed; left:12px; right:12px; bottom:calc(var(--safe-bottom) + 6px); z-index:10; display:grid; grid-template-columns:repeat(4,1fr); background:rgba(9,14,26,0.92); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border:1px solid rgba(148,163,184,0.24); border-radius:20px; padding:8px 4px; }
+  .tab { text-align:center; font-size:0.74rem; color:#94a3b8; padding:4px 0; cursor:pointer; user-select:none; }
   .tab.active { color:#38bdf8; font-weight:700; }
 </style>
 </head>
@@ -40,13 +40,14 @@
       <div class="pill" id="renderBadge">ISS 2K • RU</div>
       <div class="pill" style="border-color:rgba(250,204,21,0.4);color:#fde047;">👑 38 дн.</div>
     </div>
-    <div style="text-align:center;margin-top:10px;"><span class="pill">🔵 AUTO-SATCOM • Multi-Path 3x</span></div>
+    <div style="text-align:center;margin-top:8px;"><span class="pill">🔵 AUTO-SATCOM • Multi-Path 3x</span></div>
     <div class="hero">
       <div class="days">38 дн.</div>
       <div class="status">АКТИВЕН</div>
     </div>
   </div>
-  <div>
+
+  <div id="view-0">
     <div class="stats">
       <div><div class="st-lbl">Режим связи</div><div class="st-val" style="color:#38bdf8;">SATCOM / 3G</div></div>
       <div><div class="st-lbl">Задержка</div><div class="st-val">16 мс</div></div>
@@ -58,33 +59,35 @@
         <span class="pill" onclick="haptic('light')">✦ Пинг</span>
       </div>
       <div class="node" onclick="haptic('light')">
-        <div><div style="font-size:0.86rem;font-weight:700;">Автовыбор (Космический автопилот)</div><div style="font-size:0.74rem;color:#94a3b8;">Автопереключение 24/7 • 3 потока</div></div>
+        <div><div style="font-size:0.85rem;font-weight:700;">Автовыбор (Космический автопилот)</div><div style="font-size:0.73rem;color:#94a3b8;">Автопереключение 24/7 • 3 потока</div></div>
         <span class="pill" style="color:#38bdf8;font-weight:700;">16 мс</span>
       </div>
-      <div class="node" style="border-color:rgba(148,163,184,0.16);" onclick="haptic('light')">
-        <div><div style="font-size:0.86rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.74rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
+      <div class="node" style="border-color:rgba(148,163,184,0.18);" onclick="haptic('light')">
+        <div><div style="font-size:0.85rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.73rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
         <span class="pill">18 мс</span>
       </div>
     </div>
   </div>
-</div>
 
-<div id="view-tariffs" class="panel" style="display:none;">
-  <div style="font-size:0.95rem;font-weight:700;margin-bottom:8px;">💎 Тарифы KVANT Shield</div>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_trial')"><div><b>Пробный • 5 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Smart Split РФ • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">390 ₽</span></div>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_30')"><div><b>Стандарт • 30 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Безлимит • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">1 200 ₽</span></div>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_90')"><div><b>Оптимальный • 90 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Выгода 20% • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">2 900 ₽</span></div>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_biz')"><div><b>Бизнес / Вахта • 30 дней</b><div style="font-size:0.74rem;color:#94a3b8;">SATCOM FEC + Multi-Path 3x</div></div><span class="pill" style="color:#38bdf8;">3 100 ₽</span></div>
-</div>
-<div id="view-team" class="panel" style="display:none;">
-  <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">🎁 Партнёрская программа</div>
-  <p style="font-size:0.8rem;color:#cbd5e1;line-height:1.45;">Приглашайте коллег на вахте и друзей — получайте <b>+7 дней</b> подписки за каждого подключившегося.</p>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=ref')"><div><b>Получить реф-ссылку в боте</b><div style="font-size:0.74rem;color:#94a3b8;">@kvant_sdwan_bot</div></div><span class="pill" style="color:#38bdf8;">Открыть</span></div>
-</div>
-<div id="view-profile" class="panel" style="display:none;">
-  <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">👤 Кабинет и устройства</div>
-  <div class="node"><div><b>Статус контура: Активен (38 дн.)</b><div style="font-size:0.74rem;color:#94a3b8;">Устройства: 1 из 3 • Smart Split РФ: ВКЛ</div></div><span class="pill" style="color:#6ee7b7;">OK</span></div>
-  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot')"><div><b>Управление подпиской и ключами</b><div style="font-size:0.74rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
+  <div id="view-1" class="panel" style="display:none;">
+    <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">💎 Тарифы KVANT Shield</div>
+    <div class="node" onclick="openBot('tariff_trial')"><div><b>Пробный • 5 дней</b><div style="font-size:0.73rem;color:#94a3b8;">Smart Split РФ • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">390 ₽</span></div>
+    <div class="node" onclick="openBot('tariff_30')"><div><b>Стандарт • 30 дней</b><div style="font-size:0.73rem;color:#94a3b8;">Безлимит • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">1 200 ₽</span></div>
+    <div class="node" onclick="openBot('tariff_90')"><div><b>Оптимальный • 90 дней</b><div style="font-size:0.73rem;color:#94a3b8;">Выгода 20% • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">2 900 ₽</span></div>
+    <div class="node" onclick="openBot('tariff_biz')"><div><b>Бизнес / Вахта • 30 дней</b><div style="font-size:0.73rem;color:#94a3b8;">SATCOM FEC + Multi-Path 3x</div></div><span class="pill" style="color:#38bdf8;">3 100 ₽</span></div>
+  </div>
+
+  <div id="view-2" class="panel" style="display:none;">
+    <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">🎁 Партнёрская программа</div>
+    <p style="font-size:0.8rem;color:#cbd5e1;line-height:1.45;">Приглашайте коллег на вахте и друзей — получайте <b>+7 дней</b> подписки за каждого подключившегося.</p>
+    <div class="node" onclick="openBot('ref')"><div><b>Получить реф-ссылку в боте</b><div style="font-size:0.73rem;color:#94a3b8;">@kvant_sdwan_bot</div></div><span class="pill" style="color:#38bdf8;">Открыть</span></div>
+  </div>
+
+  <div id="view-3" class="panel" style="display:none;">
+    <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">👤 Кабинет и устройства</div>
+    <div class="node"><div><b>Статус контура: Активен (38 дн.)</b><div style="font-size:0.73rem;color:#94a3b8;">Устройства: 1 из 3 • Smart Split РФ: ВКЛ</div></div><span class="pill" style="color:#6ee7b7;">OK</span></div>
+    <div class="node" onclick="openBot('')"><div><b>Управление подпиской и ключами</b><div style="font-size:0.73rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
+  </div>
 </div>
 
 <div class="tabbar">
@@ -94,54 +97,67 @@
   <div class="tab" onclick="selectTab(this, 3)">👤<br>Кабинет</div>
 </div>
 <script>
+const BOT_URL = "https://" + "t." + "me/kvant_sdwan_bot";
 const tg = window.Telegram && window.Telegram.WebApp;
+
+function openBot(param) {
+  const u = param ? (BOT_URL + "?start=" + param) : BOT_URL;
+  if (tg && tg.openTelegramLink) tg.openTelegramLink(u);
+  else window.open(u, "_blank");
+}
+
 function syncViewport() {
   const h = (tg && tg.viewportHeight) ? tg.viewportHeight : window.innerHeight;
-  document.documentElement.style.height = h + 'px';
-  document.body.style.height = h + 'px';
+  document.documentElement.style.height = h + "px";
+  document.body.style.height = h + "px";
 }
+
 if (tg) {
   tg.ready();
   tg.expand();
   if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-  if (tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen) {
+  if (tg.isVersionAtLeast && tg.isVersionAtLeast("8.0") && tg.requestFullscreen) {
     try { tg.requestFullscreen(); } catch (e) {}
   }
-  tg.onEvent('viewportChanged', syncViewport);
+  tg.onEvent("viewportChanged", syncViewport);
 }
 syncViewport();
-window.addEventListener('resize', syncViewport);
+window.addEventListener("resize", syncViewport);
 
 function haptic(type) {
   if (!tg || !tg.HapticFeedback) return;
   try {
-    if (type === 'select') tg.HapticFeedback.selectionChanged();
-    else tg.HapticFeedback.impactOccurred(type || 'light');
+    if (type === "select") tg.HapticFeedback.selectionChanged();
+    else tg.HapticFeedback.impactOccurred(type || "light");
   } catch (e) {}
 }
+
 function selectTab(el, idx) {
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   el.classList.add("active");
-  const mainPanel = document.querySelector(".ui > div:last-child");
-  const views = ["view-tariffs", "view-team", "view-profile"];
-  if (mainPanel) mainPanel.style.display = (idx === 0) ? "block" : "none";
-  views.forEach((id, i) => {
-    const v = document.getElementById(id);
-    if (v) v.style.display = (idx === i + 1) ? "block" : "none";
-  });
+  for (let i = 0; i < 4; i++) {
+    const v = document.getElementById("view-" + i);
+    if (v) v.style.display = (i === idx) ? "block" : "none";
+  }
   haptic("select");
 }
 
-const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const canvas = document.getElementById("gl");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setSize(window.innerWidth, window.innerHeight, false);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-const zBase = (window.innerWidth / window.innerHeight) < 0.55 ? 3.65 : 3.35;
-const zBase = (window.innerWidth / window.innerHeight) < 0.55 ? 3.85 : 3.55; camera.position.set(0, 0.72, zBase);
-camera.lookAt(0, -0.18, 0);
+function updateCam() {
+  const aspect = window.innerWidth / window.innerHeight;
+  const zBase = aspect < 0.55 ? 3.85 : 3.55;
+  camera.aspect = aspect;
+  camera.position.set(0, 0.72, zBase);
+  camera.lookAt(0, -0.18, 0);
+  camera.updateProjectionMatrix();
+}
+updateCam();
 
 const uniforms = {
   uTime: { value: 0 },
@@ -159,8 +175,7 @@ const earthMat = new THREE.ShaderMaterial({
   uniforms,
   vertexShader: `
     varying vec2 vUv;
-    varying vec3 vNormalW;
-    varying vec3 vPosW;
+    varying vec3 vNormalW, vPosW;
     void main() {
       vUv = uv;
       vec4 wp = modelMatrix * vec4(position, 1.0);
@@ -204,13 +219,11 @@ const earthMat = new THREE.ShaderMaterial({
       vec3 nightCol = mix(procNight, texNight, uTexMix);
 
       vec3 H = normalize(uSunDir + V);
-      float spec = pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
-      dayCol += vec3(0.55, 0.78, 1.0) * spec;
+      dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
       dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.68 * uTexMix);
 
       vec3 col = mix(nightCol * 1.35, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
-      float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
-      col += vec3(0.22, 0.58, 1.0) * fresnel * (0.35 + 0.65 * dayFactor);
+      col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 3.2) * (0.35 + 0.65 * dayFactor);
       gl_FragColor = vec4(col, 1.0);
     }
   `
@@ -220,90 +233,86 @@ const earth = new THREE.Mesh(new THREE.SphereGeometry(1.38, 64, 48), earthMat);
 earth.position.set(0, -0.78, 0);
 scene.add(earth);
 
-const CACHE_NAME = 'kvant-earth-v3';
+const CACHE_NAME = "kvant-earth-v5";
 const ASSETS = [
-  { key: 'day',    url: './assets/earth/earth_day.jpg',    srgb: true,  uni: 'uDayMap',   flag: 'uHasDay' },
-  { key: 'night',  url: './assets/earth/earth_night.jpg',  srgb: true,  uni: 'uNightMap', flag: 'uHasNight' },
-  { key: 'clouds', url: './assets/earth/earth_clouds.jpg', srgb: false, uni: 'uCloudMap', flag: 'uHasClouds' }
+  { url: "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
+  { url: "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
+  { url: "./assets/earth/earth_clouds.jpg", srgb: false, uni: "uCloudMap", flag: "uHasClouds" }
 ];
 let loadedTextures = [];
 let loadAbort = null;
 
-async function fetchWithCacheAndTimeout(url, timeoutMs, signal) {
+async function fetchCached(url, ms, sig) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  if (signal) signal.addEventListener('abort', () => ctrl.abort(), { once: true });
+  const t = setTimeout(() => ctrl.abort(), ms);
+  if (sig) sig.addEventListener("abort", () => ctrl.abort(), { once: true });
   try {
-    if ('caches' in window) {
-      const cache = await caches.open(CACHE_NAME);
-      const cached = await cache.match(url);
-      if (cached) return await cached.blob();
-      const resp = await fetch(url, { signal: ctrl.signal });
-      if (!resp.ok) throw new Error('HTTP ' + resp.status);
-      cache.put(url, resp.clone());
-      return await resp.blob();
+    if ("caches" in window) {
+      const c = await caches.open(CACHE_NAME);
+      const m = await c.match(url);
+      if (m) return await m.blob();
+      const r = await fetch(url, { signal: ctrl.signal });
+      if (!r.ok) throw new Error(r.status);
+      c.put(url, r.clone());
+      return await r.blob();
     }
-    const resp = await fetch(url, { signal: ctrl.signal });
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    return await resp.blob();
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error(r.status);
+    return await r.blob();
   } finally {
-    clearTimeout(timer);
+    clearTimeout(t);
   }
 }
 
-function makeTexture(blob, isSrgb) {
-  return new Promise((resolve, reject) => {
-    const objUrl = URL.createObjectURL(blob);
+function makeTex(blob, isSrgb) {
+  return new Promise((res, rej) => {
+    const u = URL.createObjectURL(blob);
     const img = new Image();
     img.onload = () => {
-      URL.revokeObjectURL(objUrl);
+      URL.revokeObjectURL(u);
       const tex = new THREE.Texture(img);
       tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
-      if (isSrgb && 'SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
+      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.magFilter = THREE.LinearFilter;
+      tex.minFilter = THREE.LinearFilter;
+      tex.generateMipmaps = false;
+      if (isSrgb && "SRGBColorSpace" in THREE) tex.colorSpace = THREE.SRGBColorSpace;
       else if (isSrgb) tex.encoding = THREE.sRGBEncoding;
       tex.needsUpdate = true;
-      resolve(tex);
+      res(tex);
     };
-    img.onerror = () => { URL.revokeObjectURL(objUrl); reject(new Error('Decode failed')); };
-    img.src = objUrl;
+    img.onerror = () => { URL.revokeObjectURL(u); rej(new Error("img")); };
+    img.src = u;
   });
 }
 
-async function loadEarthPipeline() {
+async function loadEarth() {
   if (loadAbort) loadAbort.abort();
   loadAbort = new AbortController();
   const sig = loadAbort.signal;
-  const tStart = performance.now();
-  const badge = document.getElementById('renderBadge');
+  const t0 = performance.now();
 
   for (let i = 0; i < ASSETS.length; i++) {
     if (sig.aborted || document.hidden) return;
-    const elapsed = performance.now() - tStart;
-    const remain = 8000 - elapsed;
-    if (remain <= 300) { badge.textContent = 'SATCOM Safe • RU'; return; }
-    const stepTimeout = i === 0 ? Math.min(4000, remain) : remain;
+    const rem = 8000 - (performance.now() - t0);
+    if (rem <= 300) return;
     try {
-      const blob = await fetchWithCacheAndTimeout(ASSETS[i].url, stepTimeout, sig);
+      const blob = await fetchCached(ASSETS[i].url, i === 0 ? Math.min(4000, rem) : rem, sig);
       if (sig.aborted || document.hidden) return;
-      const tex = await makeTexture(blob, ASSETS[i].srgb);
+      const tex = await makeTex(blob, ASSETS[i].srgb);
       if (sig.aborted || document.hidden) { tex.dispose(); return; }
       loadedTextures.push(tex);
       uniforms[ASSETS[i].uni].value = tex;
       uniforms[ASSETS[i].flag].value = 1.0;
       if (i === 0) {
-        badge.textContent = 'ISS 2K • RU';
-        let step = 0;
-        const fade = setInterval(() => {
-          step += 0.08;
-          uniforms.uTexMix.value = Math.min(1.0, step);
-          if (step >= 1.0) clearInterval(fade);
+        let st = 0;
+        const fd = setInterval(() => {
+          st += 0.08;
+          uniforms.uTexMix.value = Math.min(1, st);
+          if (st >= 1) clearInterval(fd);
         }, 30);
       }
-    } catch (e) {
-      if (i === 0) badge.textContent = 'SATCOM Safe • RU';
-      return;
-    }
+    } catch (e) { return; }
   }
 }
 
@@ -311,9 +320,8 @@ let rafId = null;
 let lastTs = performance.now();
 function animate(ts) {
   if (document.hidden) { rafId = null; return; }
-  const dt = Math.min((ts - lastTs) * 0.001, 0.1);
+  uniforms.uTime.value += Math.min((ts - lastTs) * 0.001, 0.1);
   lastTs = ts;
-  uniforms.uTime.value += dt;
   renderer.render(scene, camera);
   rafId = requestAnimationFrame(animate);
 }
@@ -321,41 +329,27 @@ function animate(ts) {
 function releaseWebGL() {
   if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   if (loadAbort) { loadAbort.abort(); loadAbort = null; }
-  uniforms.uTexMix.value = 0.0;
-  uniforms.uHasDay.value = 0.0;
-  uniforms.uHasNight.value = 0.0;
-  uniforms.uHasClouds.value = 0.0;
-  uniforms.uDayMap.value = null;
-  uniforms.uNightMap.value = null;
-  uniforms.uCloudMap.value = null;
+  uniforms.uTexMix.value = uniforms.uHasDay.value = uniforms.uHasNight.value = uniforms.uHasClouds.value = 0.0;
+  uniforms.uDayMap.value = uniforms.uNightMap.value = uniforms.uCloudMap.value = null;
   loadedTextures.forEach(t => t.dispose());
   loadedTextures = [];
 }
 
 function resumeWebGL() {
-  uniforms.uTexMix.value = 0.0;
-  uniforms.uHasDay.value = 0.0;
-  uniforms.uHasNight.value = 0.0;
-  uniforms.uHasClouds.value = 0.0;
+  uniforms.uTexMix.value = uniforms.uHasDay.value = uniforms.uHasNight.value = uniforms.uHasClouds.value = 0.0;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  updateCam();
   lastTs = performance.now();
   if (rafId === null) rafId = requestAnimationFrame(animate);
-  loadEarthPipeline();
+  loadEarth();
 }
 
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) releaseWebGL();
-  else resumeWebGL();
-});
-
-window.addEventListener('resize', () => {
+document.addEventListener("visibilitychange", () => document.hidden ? releaseWebGL() : resumeWebGL());
+window.addEventListener("resize", () => {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
+  updateCam();
 });
 
 resumeWebGL();
