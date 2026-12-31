@@ -68,11 +68,30 @@
     </div>
   </div>
 </div>
+
+<div id="view-tariffs" class="panel" style="display:none;">
+  <div style="font-size:0.95rem;font-weight:700;margin-bottom:8px;">💎 Тарифы KVANT Shield</div>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_trial')"><div><b>Пробный • 5 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Smart Split РФ • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">390 ₽</span></div>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_30')"><div><b>Стандарт • 30 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Безлимит • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">1 200 ₽</span></div>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_90')"><div><b>Оптимальный • 90 дней</b><div style="font-size:0.74rem;color:#94a3b8;">Выгода 20% • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">2 900 ₽</span></div>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=tariff_biz')"><div><b>Бизнес / Вахта • 30 дней</b><div style="font-size:0.74rem;color:#94a3b8;">SATCOM FEC + Multi-Path 3x</div></div><span class="pill" style="color:#38bdf8;">3 100 ₽</span></div>
+</div>
+<div id="view-team" class="panel" style="display:none;">
+  <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">🎁 Партнёрская программа</div>
+  <p style="font-size:0.8rem;color:#cbd5e1;line-height:1.45;">Приглашайте коллег на вахте и друзей — получайте <b>+7 дней</b> подписки за каждого подключившегося.</p>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot?start=ref')"><div><b>Получить реф-ссылку в боте</b><div style="font-size:0.74rem;color:#94a3b8;">@kvant_sdwan_bot</div></div><span class="pill" style="color:#38bdf8;">Открыть</span></div>
+</div>
+<div id="view-profile" class="panel" style="display:none;">
+  <div style="font-size:0.95rem;font-weight:700;margin-bottom:6px;">👤 Кабинет и устройства</div>
+  <div class="node"><div><b>Статус контура: Активен (38 дн.)</b><div style="font-size:0.74rem;color:#94a3b8;">Устройства: 1 из 3 • Smart Split РФ: ВКЛ</div></div><span class="pill" style="color:#6ee7b7;">OK</span></div>
+  <div class="node" onclick="window.open('https://t.me/kvant_sdwan_bot')"><div><b>Управление подпиской и ключами</b><div style="font-size:0.74rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
+</div>
+
 <div class="tabbar">
-  <div class="tab active" onclick="selectTab(this)">🌐<br>Контур</div>
-  <div class="tab" onclick="selectTab(this)">💳<br>Тарифы</div>
-  <div class="tab" onclick="selectTab(this)">🎁<br>Команда</div>
-  <div class="tab" onclick="selectTab(this)">👤<br>Кабинет</div>
+  <div class="tab active" onclick="selectTab(this, 0)">🌐<br>Контур</div>
+  <div class="tab" onclick="selectTab(this, 1)">💳<br>Тарифы</div>
+  <div class="tab" onclick="selectTab(this, 2)">🎁<br>Команда</div>
+  <div class="tab" onclick="selectTab(this, 3)">👤<br>Кабинет</div>
 </div>
 <script>
 const tg = window.Telegram && window.Telegram.WebApp;
@@ -100,10 +119,17 @@ function haptic(type) {
     else tg.HapticFeedback.impactOccurred(type || 'light');
   } catch (e) {}
 }
-function selectTab(el) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  el.classList.add('active');
-  haptic('select');
+function selectTab(el, idx) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  el.classList.add("active");
+  const mainPanel = document.querySelector(".ui > div:last-child");
+  const views = ["view-tariffs", "view-team", "view-profile"];
+  if (mainPanel) mainPanel.style.display = (idx === 0) ? "block" : "none";
+  views.forEach((id, i) => {
+    const v = document.getElementById(id);
+    if (v) v.style.display = (idx === i + 1) ? "block" : "none";
+  });
+  haptic("select");
 }
 
 const canvas = document.getElementById('gl');
@@ -114,7 +140,7 @@ renderer.setSize(window.innerWidth, window.innerHeight, false);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
 const zBase = (window.innerWidth / window.innerHeight) < 0.55 ? 3.65 : 3.35;
-camera.position.set(0, 0.68, zBase);
+const zBase = (window.innerWidth / window.innerHeight) < 0.55 ? 3.85 : 3.55; camera.position.set(0, 0.72, zBase);
 camera.lookAt(0, -0.18, 0);
 
 const uniforms = {
@@ -194,7 +220,7 @@ const earth = new THREE.Mesh(new THREE.SphereGeometry(1.38, 64, 48), earthMat);
 earth.position.set(0, -0.78, 0);
 scene.add(earth);
 
-const CACHE_NAME = 'kvant-earth-v2';
+const CACHE_NAME = 'kvant-earth-v3';
 const ASSETS = [
   { key: 'day',    url: './assets/earth/earth_day.jpg',    srgb: true,  uni: 'uDayMap',   flag: 'uHasDay' },
   { key: 'night',  url: './assets/earth/earth_night.jpg',  srgb: true,  uni: 'uNightMap', flag: 'uHasNight' },
