@@ -113,7 +113,8 @@ renderer.setSize(window.innerWidth, window.innerHeight, false);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 0.55, 2.75);
+const zBase = (window.innerWidth / window.innerHeight) < 0.55 ? 3.65 : 3.35;
+camera.position.set(0, 0.68, zBase);
 camera.lookAt(0, -0.18, 0);
 
 const uniforms = {
@@ -166,8 +167,8 @@ const earthMat = new THREE.ShaderMaterial({
       vec3 procDay = mix(vec3(0.03, 0.14, 0.34), vec3(0.11, 0.34, 0.24), smoothstep(0.48, 0.56, n));
       vec3 procNight = vec3(1.0, 0.72, 0.28) * smoothstep(0.66, 0.78, n) * 0.85;
 
-      vec2 uvDay = vec2(fract(vUv.x + uTime * 0.004), vUv.y);
-      vec2 uvCloud = vec2(fract(vUv.x + uTime * 0.0065), vUv.y);
+      vec2 uvDay = vec2(vUv.x + uTime * 0.004, vUv.y);
+      vec2 uvCloud = vec2(vUv.x + uTime * 0.0065, vUv.y);
 
       vec3 texDay = uHasDay > 0.5 ? texture2D(uDayMap, uvDay).rgb : procDay;
       vec3 texNight = uHasNight > 0.5 ? texture2D(uNightMap, uvDay).rgb : procNight;
@@ -232,7 +233,7 @@ function makeTexture(blob, isSrgb) {
       URL.revokeObjectURL(objUrl);
       const tex = new THREE.Texture(img);
       tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping;
+      tex.wrapT = THREE.ClampToEdgeWrapping; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
       if (isSrgb && 'SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
       else if (isSrgb) tex.encoding = THREE.sRGBEncoding;
       tex.needsUpdate = true;
