@@ -96,33 +96,30 @@
 const SLANGS = ["ru","en","zh","ar","es","de","fr","tr"];
 const SBADGE = {ru:"🇷🇺 RU",en:"🇬🇧 EN",zh:"🇨🇳 ZH",ar:"🇦🇪 AR",es:"🇪🇸 ES",de:"🇩🇪 DE",fr:"🇫🇷 FR",tr:"🇹🇷 TR"};
 const STXT = {
-  ru:{tariffs:"💎 Тарифы и подключение",sub:"Гибридный SD-WAN / SATCOM-ускоритель нового поколения",tech:"🛡️ Ключевые технологии ядра",b1:"🚀 Открыть @kvant_sdwan_bot",b2:"🛰 3D-кокпит (Mini App)"},
-  en:{tariffs:"💎 Plans & Connection",sub:"Next-gen Hybrid SD-WAN / SATCOM Accelerator",tech:"🛡️ Core Engine Technologies",b1:"🚀 Open @kvant_sdwan_bot",b2:"🛰 3D Cockpit (Mini App)"},
-  zh:{tariffs:"💎 套餐与连接",sub:"新一代混合 SD-WAN / 卫星通信加速器",tech:"🛡️ 核心引擎技术",b1:"🚀 打开 @kvant_sdwan_bot",b2:"🛰 3D 驾驶舱 (Mini App)"},
-  ar:{tariffs:"💎 الباقات والاتصال",sub:"مسرّع SD-WAN / SATCOM الهجين من الجيل الجديد",tech:"🛡️ تقنيات النواة الأساسية",b1:"🚀 فتح @kvant_sdwan_bot",b2:"🛰 قمرة القيادة 3D"},
-  es:{tariffs:"💎 Planes y conexión",sub:"Acelerador híbrido SD-WAN / SATCOM de nueva generación",tech:"🛡️ Tecnologías clave del núcleo",b1:"🚀 Abrir @kvant_sdwan_bot",b2:"🛰 Cabina 3D (Mini App)"},
-  de:{tariffs:"💎 Tarife & Verbindung",sub:"Hybrider SD-WAN / SATCOM-Beschleuniger der nächsten Generation",tech:"🛡️ Kerntechnologien",b1:"🚀 @kvant_sdwan_bot öffnen",b2:"🛰 3D-Cockpit (Mini App)"},
-  fr:{tariffs:"💎 Offres et connexion",sub:"Accélérateur hybride SD-WAN / SATCOM nouvelle génération",tech:"🛡️ Technologies clés du noyau",b1:"🚀 Ouvrir @kvant_sdwan_bot",b2:"🛰 Cockpit 3D (Mini App)"},
-  tr:{tariffs:"💎 Planlar ve Bağlantı",sub:"Yeni Nesil Hibrit SD-WAN / SATCOM Hızlandırıcı",tech:"🛡️ Çekirdek Teknolojiler",b1:"🚀 @kvant_sdwan_bot Aç",b2:"🛰 3D Kokpit (Mini App)"}
+  ru:{tariffs:"💎 Тарифы и подключение",sub:"Гибридный SD-WAN / SATCOM-ускоритель нового поколения",tech:"🛡️ Ключевые технологии ядра"},
+  en:{tariffs:"💎 Plans & Connection",sub:"Next-gen Hybrid SD-WAN / SATCOM Accelerator",tech:"🛡️ Core Engine Technologies"},
+  zh:{tariffs:"💎 套餐与连接",sub:"新一代混合 SD-WAN / 卫星通信加速器",tech:"🛡️ 核心引擎技术"},
+  ar:{tariffs:"💎 الباقات والاتصال",sub:"مسرّع SD-WAN / SATCOM الهجين من الجيل الجديد",tech:"🛡️ تقنيات النواة الأساسية"},
+  es:{tariffs:"💎 Planes y conexión",sub:"Acelerador híbrido SD-WAN / SATCOM de nueva generación",tech:"🛡️ Tecnologías clave del núcleo"},
+  de:{tariffs:"💎 Tarife & Verbindung",sub:"Hybrider SD-WAN / SATCOM-Beschleuniger der nächsten Generation",tech:"🛡️ Kerntechnologien"},
+  fr:{tariffs:"💎 Offres et connexion",sub:"Accélérateur hybride SD-WAN / SATCOM nouvelle génération",tech:"🛡️ Technologies clés du noyau"},
+  tr:{tariffs:"💎 Planlar ve Bağlantı",sub:"Yeni Nesil Hibrit SD-WAN / SATCOM Hızlandırıcı",tech:"🛡️ Çekirdek Teknolojiler"}
 };
 let sCur = localStorage.getItem("kvant_lang") || ((navigator.language||"ru").slice(0,2).toLowerCase());
 if (!SLANGS.includes(sCur)) sCur = "ru";
-function applySiteLang()
-  document.documentElement.dir = (sCur === "ar") ? "rtl" : "ltr";{
-  const b = document.getElementById("siteLangBtn"); if(b) b.textContent = SBADGE[sCur];
-  const h = document.getElementById("tariffs"); if(h) h.textContent = STXT[sCur].tariffs;
-  document.querySelectorAll("h2").forEach(el => { if(el.id !== "tariffs") el.textContent = STXT[sCur].tech; });
-  const p = document.querySelector("p"); if(p && p.textContent.includes("SD-WAN")) p.textContent = STXT[sCur].sub;
+function applySiteLang() {
+  document.documentElement.dir = (sCur === "ar") ? "rtl" : "ltr";
+  const b = document.getElementById("siteLangBtn"); if (b) b.textContent = SBADGE[sCur];
+  const h = document.getElementById("tariffs"); if (h) h.textContent = STXT[sCur].tariffs;
+  const p = document.querySelector("p"); if (p && p.textContent.includes("SD-WAN")) p.textContent = STXT[sCur].sub;
+  document.querySelectorAll("h2").forEach(el => { if (el.id !== "tariffs") el.textContent = STXT[sCur].tech; });
 }
-function cycleSiteLang(){
-  sCur = SLANGS[(SLANGS.indexOf(sCur)+1)%SLANGS.length];
+function cycleSiteLang() {
+  sCur = SLANGS[(SLANGS.indexOf(sCur) + 1) % SLANGS.length];
   localStorage.setItem("kvant_lang", sCur);
-  applySiteLang()
-  document.documentElement.dir = (sCur === "ar") ? "rtl" : "ltr";;
+  applySiteLang();
 }
-applySiteLang()
-  document.documentElement.dir = (sCur === "ar") ? "rtl" : "ltr";;
+applySiteLang();
 </script>
-
 </body>
 </html>
