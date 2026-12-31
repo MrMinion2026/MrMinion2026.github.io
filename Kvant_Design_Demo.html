@@ -59,7 +59,7 @@
     </div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;font-weight:700;">
-        <span id="lbl-nodes">🛰 Узлы связи (Автопилот)</span>
+        <span id="lbl-nodes">🛰 Узлы связи (5)</span>
         <span class="pill" id="pingBtn" onclick="runPing()">✦ Пинг</span>
       </div>
       <div id="nodes-list" ontouchmove="event.stopPropagation()" style="max-height:152px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin-top:4px;">
@@ -130,7 +130,7 @@ function syncViewport() {
   document.body.style.height = h + "px";
 }
 
-if (tg && tg.initData) { document.documentElement.style.setProperty("--safe-top", "48px"); }
+if (tg && tg.platform && tg.platform !== "unknown") { document.documentElement.style.setProperty("--safe-top", "50px"); }
 if (tg) {
   tg.ready();
   tg.expand();
@@ -388,8 +388,8 @@ const SEASONS = [
   { ru:"🍂 Осень", en:"🍂 Autumn", zh:"🍂 秋季", ar:"🍂 خريف", es:"🍂 Otoño", de:"🍂 Herbst", fr:"🍂 Automne", tr:"🍂 Sonbahar", val:3.0 }
 ];
 const I18N = {
-  ru: { status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (Автопилот)", tariffs:"💎 Тарифы KVANT Shield", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг" },
-  en: { status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (Autopilot)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping" },
+  ru: { status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (5)", tariffs:"💎 Тарифы KVANT Shield", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг" },
+  en: { status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (5)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping" },
   zh: { status:"已激活", days:"38 天", mode:"连接模式", ping:"延迟", banks:"本地直连", direct:"直连", t0:"网络", t1:"套餐", t2:"团队", t3:"账户", nodes:"🛰 卫星中继节点", tariffs:"💎 KVANT 套餐", team:"🎁 邀请奖励", profile:"👤 账户与设备", pbtn:"✦ 测速" },
   ar: { status:"نشط", days:"38 يوم", mode:"وضع الاتصال", ping:"التأخير", banks:"البنوك", direct:"مباشر", t0:"الشبكة", t1:"الباقات", t2:"الفريق", t3:"الحساب", nodes:"🛰 عقد الاتصال الفضائية", tariffs:"💎 باقات KVANT", team:"🎁 برنامج الشركاء", profile:"👤 الحساب والأجهزة", pbtn:"✦ فحص" },
   es: { status:"ACTIVO", days:"38 d.", mode:"Modo", ping:"Latencia", banks:"Bancos", direct:"Directo", t0:"Red", t1:"Planes", t2:"Equipo", t3:"Perfil", nodes:"🛰 Nodos de enlace", tariffs:"💎 Planes KVANT", team:"🎁 Programa de socios", profile:"👤 Cuenta y dispositivos", pbtn:"✦ Ping" },
