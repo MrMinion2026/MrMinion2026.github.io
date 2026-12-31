@@ -194,7 +194,7 @@ const earth = new THREE.Mesh(new THREE.SphereGeometry(1.38, 64, 48), earthMat);
 earth.position.set(0, -0.78, 0);
 scene.add(earth);
 
-const CACHE_NAME = 'kvant-earth-v1';
+const CACHE_NAME = 'kvant-earth-v2';
 const ASSETS = [
   { key: 'day',    url: './assets/earth/earth_day.jpg',    srgb: true,  uni: 'uDayMap',   flag: 'uHasDay' },
   { key: 'night',  url: './assets/earth/earth_night.jpg',  srgb: true,  uni: 'uNightMap', flag: 'uHasNight' },
@@ -233,7 +233,7 @@ function makeTexture(blob, isSrgb) {
       URL.revokeObjectURL(objUrl);
       const tex = new THREE.Texture(img);
       tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.ClampToEdgeWrapping; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      tex.wrapT = THREE.ClampToEdgeWrapping; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
       if (isSrgb && 'SRGBColorSpace' in THREE) tex.colorSpace = THREE.SRGBColorSpace;
       else if (isSrgb) tex.encoding = THREE.sRGBEncoding;
       tex.needsUpdate = true;
