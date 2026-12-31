@@ -88,5 +88,37 @@
     </div>
   </footer>
 </div>
+
+<div style="position:fixed;top:14px;right:14px;z-index:999;">
+  <button id="siteLangBtn" onclick="cycleSiteLang()" style="background:rgba(15,23,42,0.92);color:#e2e8f0;border:1px solid rgba(56,189,248,0.4);border-radius:999px;padding:7px 14px;font-size:0.82rem;font-weight:700;cursor:pointer;backdrop-filter:blur(10px);">🇷🇺 RU</button>
+</div>
+<script>
+const SLANGS = ["ru","en","zh","ar","es","de","fr","tr"];
+const SBADGE = {ru:"🇷🇺 RU",en:"🇬🇧 EN",zh:"🇨🇳 ZH",ar:"🇦🇪 AR",es:"🇪🇸 ES",de:"🇩🇪 DE",fr:"🇫🇷 FR",tr:"🇹🇷 TR"};
+const STXT = {
+  ru:{tariffs:"💎 Тарифы и подключение",sub:"Гибридный SD-WAN / SATCOM-ускоритель нового поколения"},
+  en:{tariffs:"💎 Plans & Connection",sub:"Next-gen Hybrid SD-WAN / SATCOM Accelerator"},
+  zh:{tariffs:"💎 套餐与连接",sub:"新一代混合 SD-WAN / 卫星通信加速器"},
+  ar:{tariffs:"💎 الباقات والاتصال",sub:"مسرّع SD-WAN / SATCOM الهجين من الجيل الجديد"},
+  es:{tariffs:"💎 Planes y conexión",sub:"Acelerador híbrido SD-WAN / SATCOM de nueva generación"},
+  de:{tariffs:"💎 Tarife & Verbindung",sub:"Hybrider SD-WAN / SATCOM-Beschleuniger der nächsten Generation"},
+  fr:{tariffs:"💎 Offres et connexion",sub:"Accélérateur hybride SD-WAN / SATCOM nouvelle génération"},
+  tr:{tariffs:"💎 Planlar ve Bağlantı",sub:"Yeni Nesil Hibrit SD-WAN / SATCOM Hızlandırıcı"}
+};
+let sCur = localStorage.getItem("kvant_lang") || ((navigator.language||"ru").slice(0,2).toLowerCase());
+if (!SLANGS.includes(sCur)) sCur = "ru";
+function applySiteLang(){
+  const b = document.getElementById("siteLangBtn"); if(b) b.textContent = SBADGE[sCur];
+  const h = document.getElementById("tariffs"); if(h) h.textContent = STXT[sCur].tariffs;
+  const p = document.querySelector("p"); if(p && p.textContent.includes("SD-WAN")) p.textContent = STXT[sCur].sub;
+}
+function cycleSiteLang(){
+  sCur = SLANGS[(SLANGS.indexOf(sCur)+1)%SLANGS.length];
+  localStorage.setItem("kvant_lang", sCur);
+  applySiteLang();
+}
+applySiteLang();
+</script>
+
 </body>
 </html>

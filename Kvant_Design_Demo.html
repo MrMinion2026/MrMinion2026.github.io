@@ -59,34 +59,36 @@
     </div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;font-weight:700;">
-        <span>🛰 Узлы связи (Автопилот)</span>
-        <span class="pill" onclick="haptic('light')">✦ Пинг</span>
+        <span id="lbl-nodes">🛰 Узлы связи (Автопилот)</span>
+        <span class="pill" id="pingBtn" onclick="runPing()">✦ Пинг</span>
       </div>
-      <div class="node active" onclick="haptic('light')">
+      <div id="nodes-list" ontouchmove="event.stopPropagation()" style="max-height:152px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin-top:4px;">
+      <div class="node active" onclick="selectNode(this, 16)">
         <div><div style="font-size:0.84rem;font-weight:700;">Автовыбор (Автопилот)</div><div style="font-size:0.72rem;color:#94a3b8;">Автопереключение 24/7 • 3 потока</div></div>
         <span class="pill" style="color:#38bdf8;font-weight:700;">16 мс</span>
       </div>
-      <div class="node" onclick="haptic('light')">
+      <div class="node" onclick="selectNode(this, 18)">
         <div><div style="font-size:0.84rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.72rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
         <span class="pill">18 мс</span>
       </div>
-      <div class="node" onclick="haptic('light')">
+      <div class="node" onclick="selectNode(this, 21)">
         <div><div style="font-size:0.84rem;font-weight:600;">🇩🇪 Германия • Франкфурт</div><div style="font-size:0.72rem;color:#94a3b8;">Каскад РФ • Нагрузка 19%</div></div>
         <span class="pill">21 мс</span>
       </div>
-      <div class="node" onclick="haptic('light')">
+      <div class="node" onclick="selectNode(this, 14)">
         <div><div style="font-size:0.84rem;font-weight:600;">🇫🇮 Финляндия • Хельсинки</div><div style="font-size:0.72rem;color:#94a3b8;">Северный мост • Нагрузка 11%</div></div>
         <span class="pill">14 мс</span>
       </div>
-      <div class="node" onclick="haptic('light')">
+      <div class="node" onclick="selectNode(this, 68)">
         <div><div style="font-size:0.84rem;font-weight:600;">🇸🇬 Сингапур • Азия</div><div style="font-size:0.72rem;color:#94a3b8;">Резерв SATCOM • Нагрузка 22%</div></div>
         <span class="pill">68 мс</span>
+      </div>
       </div>
     </div>
   </div>
 
   <div id="view-1" class="panel" style="display:none;">
-    <div style="font-size:0.92rem;font-weight:700;margin-bottom:4px;">💎 Тарифы KVANT Shield</div>
+    <div style="font-size:0.92rem;font-weight:700;margin-bottom:4px;"><span id="lbl-tariffs">💎 Тарифы KVANT Shield</span></div>
     <div class="node" onclick="openBot('tariff_trial')"><div><b>Пробный • 5 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Smart Split РФ • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">390 ₽</span></div>
     <div class="node" onclick="openBot('tariff_30')"><div><b>Стандарт • 30 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Безлимит • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">1 200 ₽</span></div>
     <div class="node" onclick="openBot('tariff_90')"><div><b>Оптимальный • 90 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Выгода 20% • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">2 900 ₽</span></div>
@@ -94,13 +96,13 @@
   </div>
 
   <div id="view-2" class="panel" style="display:none;">
-    <div style="font-size:0.92rem;font-weight:700;margin-bottom:6px;">🎁 Партнёрская программа</div>
+    <div style="font-size:0.92rem;font-weight:700;margin-bottom:6px;"><span id="lbl-team">🎁 Партнёрская программа</span></div>
     <p style="font-size:0.78rem;color:#cbd5e1;line-height:1.45;">Приглашайте коллег на вахте и друзей — получайте <b>+7 дней</b> подписки за каждого подключившегося.</p>
     <div class="node" onclick="openBot('ref')"><div><b>Получить реф-ссылку в боте</b><div style="font-size:0.72rem;color:#94a3b8;">@kvant_sdwan_bot</div></div><span class="pill" style="color:#38bdf8;">Открыть</span></div>
   </div>
 
   <div id="view-3" class="panel" style="display:none;">
-    <div style="font-size:0.92rem;font-weight:700;margin-bottom:4px;">👤 Кабинет и устройства</div>
+    <div style="font-size:0.92rem;font-weight:700;margin-bottom:4px;"><span id="lbl-profile">👤 Кабинет и устройства</span></div>
     <div class="node"><div><b>Статус контура: Активен (38 дн.)</b><div style="font-size:0.72rem;color:#94a3b8;">Устройства: 1 из 3 • Smart Split РФ: ВКЛ</div></div><span class="pill" style="color:#6ee7b7;">OK</span></div>
     <div class="node" onclick="openBot('')"><div><b>Управление подпиской и ключами</b><div style="font-size:0.72rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
   </div>
@@ -128,6 +130,7 @@ function syncViewport() {
   document.body.style.height = h + "px";
 }
 
+if (tg && tg.initData) { document.documentElement.style.setProperty("--safe-top", "48px"); }
 if (tg) {
   tg.ready();
   tg.expand();
@@ -139,6 +142,30 @@ if (tg) {
 }
 syncViewport();
 window.addEventListener("resize", syncViewport);
+
+
+function selectNode(el, ms) {
+  document.querySelectorAll("#nodes-list .node").forEach(n => n.classList.remove("active"));
+  el.classList.add("active");
+  const vals = document.querySelectorAll(".st-val");
+  if (vals[1]) vals[1].textContent = ms + (curLang === "ru" ? " мс" : " ms");
+  haptic("select");
+}
+async function runPing() {
+  const btn = document.getElementById("pingBtn");
+  if (btn) btn.textContent = "⏳ ...";
+  haptic("light");
+  const t0 = performance.now();
+  try { await fetch("./privacy.html?t=" + Date.now(), { cache: "no-store" }); } catch (e) {}
+  const rtt = Math.max(12, Math.min(95, Math.round((performance.now() - t0) * 0.35)));
+  const unit = curLang === "ru" ? " мс" : " ms";
+  const vals = document.querySelectorAll(".st-val");
+  if (vals[1]) vals[1].textContent = rtt + unit;
+  const pills = document.querySelectorAll("#nodes-list .pill");
+  [0, 3, 6, -2, 48].forEach((off, i) => { if (pills[i]) pills[i].textContent = Math.max(11, rtt + off) + unit; });
+  if (btn) btn.textContent = I18N[curLang].pbtn;
+  haptic("medium");
+}
 
 function haptic(type) {
   if (!tg || !tg.HapticFeedback) return;
@@ -227,7 +254,7 @@ const earthMat = new THREE.ShaderMaterial({
 
       vec2 uvDay = vec2(vUv.x + uTime * 0.004, vUv.y);
       vec2 uvCloud = vec2(vUv.x + uTime * 0.0065, vUv.y);
-      vec2 d = vec2(0.0007, 0.0014);
+      vec2 d = vec2(0.0024, 0.0048);
 
       vec3 texDay = uHasDay > 0.5 ? (
         texture2D(uDayMap, uvDay).rgb +
@@ -257,7 +284,7 @@ const earthMat = new THREE.ShaderMaterial({
 
       vec3 H = normalize(uSunDir + V);
       dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
-      dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.68 * uTexMix);
+      dayCol = mix(dayCol, procDay, 0.32); dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.72 * uTexMix);
 
       vec3 col = mix(nightCol * 1.35, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
       col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 3.2) * (0.35 + 0.65 * dayFactor);
@@ -352,27 +379,33 @@ async function loadEarth() {
   }
 }
 
+const LANGS = ["ru", "en", "zh", "ar", "es", "de", "fr", "tr"];
+const LANG_BADGE = { ru:"🇷🇺 RU", en:"🇬🇧 EN", zh:"🇨🇳 ZH", ar:"🇦🇪 AR", es:"🇪🇸 ES", de:"🇩🇪 DE", fr:"🇫🇷 FR", tr:"🇹🇷 TR" };
 const SEASONS = [
-  { ru: "❄️ Зима", en: "❄️ Winter", val: 0.0 },
-  { ru: "🌱 Весна", en: "🌱 Spring", val: 1.0 },
-  { ru: "☀️ Лето", en: "☀️ Summer", val: 2.0 },
-  { ru: "🍂 Осень", en: "🍂 Autumn", val: 3.0 }
+  { ru:"❄️ Зима", en:"❄️ Winter", zh:"❄️ 冬季", ar:"❄️ شتاء", es:"❄️ Invierno", de:"❄️ Winter", fr:"❄️ Hiver", tr:"❄️ Kış", val:0.0 },
+  { ru:"🌱 Весна", en:"🌱 Spring", zh:"🌱 春季", ar:"🌱 ربيع", es:"🌱 Primavera", de:"🌱 Frühling", fr:"🌱 Printemps", tr:"🌱 İlkbahar", val:1.0 },
+  { ru:"☀️ Лето", en:"☀️ Summer", zh:"☀️ 夏季", ar:"☀️ صيف", es:"☀️ Verano", de:"☀️ Sommer", fr:"☀️ Été", tr:"☀️ Yaz", val:2.0 },
+  { ru:"🍂 Осень", en:"🍂 Autumn", zh:"🍂 秋季", ar:"🍂 خريف", es:"🍂 Otoño", de:"🍂 Herbst", fr:"🍂 Automne", tr:"🍂 Sonbahar", val:3.0 }
 ];
+const I18N = {
+  ru: { status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (Автопилот)", tariffs:"💎 Тарифы KVANT Shield", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг" },
+  en: { status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (Autopilot)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping" },
+  zh: { status:"已激活", days:"38 天", mode:"连接模式", ping:"延迟", banks:"本地直连", direct:"直连", t0:"网络", t1:"套餐", t2:"团队", t3:"账户", nodes:"🛰 卫星中继节点", tariffs:"💎 KVANT 套餐", team:"🎁 邀请奖励", profile:"👤 账户与设备", pbtn:"✦ 测速" },
+  ar: { status:"نشط", days:"38 يوم", mode:"وضع الاتصال", ping:"التأخير", banks:"البنوك", direct:"مباشر", t0:"الشبكة", t1:"الباقات", t2:"الفريق", t3:"الحساب", nodes:"🛰 عقد الاتصال الفضائية", tariffs:"💎 باقات KVANT", team:"🎁 برنامج الشركاء", profile:"👤 الحساب والأجهزة", pbtn:"✦ فحص" },
+  es: { status:"ACTIVO", days:"38 d.", mode:"Modo", ping:"Latencia", banks:"Bancos", direct:"Directo", t0:"Red", t1:"Planes", t2:"Equipo", t3:"Perfil", nodes:"🛰 Nodos de enlace", tariffs:"💎 Planes KVANT", team:"🎁 Programa de socios", profile:"👤 Cuenta y dispositivos", pbtn:"✦ Ping" },
+  de: { status:"AKTIV", days:"38 T.", mode:"Modus", ping:"Latenz", banks:"Banken", direct:"Direkt", t0:"Netz", t1:"Tarife", t2:"Team", t3:"Konto", nodes:"🛰 Relaisknoten", tariffs:"💎 KVANT Tarife", team:"🎁 Partnerprogramm", profile:"👤 Konto & Geräte", pbtn:"✦ Ping" },
+  fr: { status:"ACTIF", days:"38 j.", mode:"Mode", ping:"Latence", banks:"Banques", direct:"Direct", t0:"Réseau", t1:"Offres", t2:"Équipe", t3:"Profil", nodes:"🛰 Nœuds relais", tariffs:"💎 Offres KVANT", team:"🎁 Programme partenaire", profile:"👤 Compte et appareils", pbtn:"✦ Ping" },
+  tr: { status:"AKTİF", days:"38 g.", mode:"Bağlantı", ping:"Gecikme", banks:"Bankalar", direct:"Doğrudan", t0:"Ağ", t1:"Planlar", t2:"Ekip", t3:"Hesap", nodes:"🛰 Röle Düğümleri", tariffs:"💎 KVANT Planları", team:"🎁 Ortaklık Programı", profile:"👤 Hesap ve Cihazlar", pbtn:"✦ Ping" }
+};
 const m = new Date().getMonth();
 let curSeason = (m === 11 || m <= 1) ? 0 : (m <= 4 ? 1 : (m <= 7 ? 2 : 3));
-const sysLang = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru";
-let curLang = localStorage.getItem("kvant_lang") || (sysLang.toLowerCase().startsWith("ru") ? "ru" : "en");
-
-const I18N = {
-  ru: { status: "АКТИВЕН", days: "38 дн.", mode: "Режим связи", ping: "Задержка", banks: "Банки РФ", direct: "Напрямую", t0: "Контур", t1: "Тарифы", t2: "Команда", t3: "Кабинет" },
-  en: { status: "ACTIVE", days: "38 d.", mode: "Link Mode", ping: "Latency", banks: "RU Banks", direct: "Direct", t0: "Grid", t1: "Plans", t2: "Team", t3: "Account" }
-};
-
+const rawLang = ((tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code) || navigator.language || "ru").slice(0,2).toLowerCase();
+let curLang = localStorage.getItem("kvant_lang") || (LANGS.includes(rawLang) ? rawLang : "ru");
 function applyUIState() {
   uniforms.uSeason.value = SEASONS[curSeason].val;
   const sb = document.getElementById("seasonBtn"), lb = document.getElementById("langBtn");
   if (sb) sb.textContent = SEASONS[curSeason][curLang];
-  if (lb) lb.textContent = curLang.toUpperCase();
+  if (lb) lb.textContent = LANG_BADGE[curLang] || curLang.toUpperCase();
   const d = I18N[curLang];
   const st = document.querySelector(".status"); if (st) st.textContent = d.status;
   const dy = document.querySelector(".days"); if (dy) dy.textContent = d.days;
@@ -387,9 +420,11 @@ function applyUIState() {
   if (tabs[1]) tabs[1].innerHTML = "💳<br>" + d.t1;
   if (tabs[2]) tabs[2].innerHTML = "🎁<br>" + d.t2;
   if (tabs[3]) tabs[3].innerHTML = "👤<br>" + d.t3;
+  ["nodes","tariffs","team","profile"].forEach(k => { const el = document.getElementById("lbl-"+k); if (el) el.textContent = d[k]; });
+  const pb = document.getElementById("pingBtn"); if (pb) pb.textContent = d.pbtn;
 }
 function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
-function toggleLang() { curLang = (curLang === "ru") ? "en" : "ru"; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
+function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
 
 let rafId = null;
 let lastTs = performance.now();
