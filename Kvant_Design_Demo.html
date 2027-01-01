@@ -377,7 +377,7 @@ const earthMat = new THREE.ShaderMaterial({
       vec2 uvDay = vec2(vUv.x + uTime * 0.004, vUv.y);
       vec2 uvCloud = vec2(vUv.x + uTime * 0.0065, vUv.y);
       vec2 d = vec2(0.0022, 0.0044);
-      vec3 texDay = uHasDay > 0.5 ? (texture2D(uDayMap, uvDay).rgb + texture2D(uDayMap, uvDay + vec2(d.x, 0.0)).rgb + texture2D(uDayMap, uvDay + vec2(0.0, d.y)).rgb + texture2D(uDayMap, uvDay + d).rgb) * 0.25 : procDay;
+      vec3 texDay = uHasDay > 0.5 ? texture2D(uDayMap, uvDay).rgb : procDay;
       vec3 texNight = uHasNight > 0.5 ? texture2D(uNightMap, uvDay).rgb : procNight;
       float cloud = uHasClouds > 0.5 ? texture2D(uCloudMap, uvCloud).r : 0.0;
       vec3 dayCol = mix(procDay, mix(texDay, procDay, 0.28), uTexMix);
@@ -432,8 +432,9 @@ function makeTex(blob, isSrgb) {
       tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
       const tierNow = window.KVANT_TIER || "medium";
       const uaNow = (navigator.userAgent || "").toLowerCase();
-      const isWV = uaNow.includes("wv") || uaNow.includes("telegram") || (window.Telegram && window.Telegram.WebApp);
-      if (tierNow === "ultra" && !isWV) {
+      const isAndroid = /android/i.test(uaNow);
+      const isAndroidWV = isAndroid && (uaNow.includes("wv") || uaNow.includes("telegram") || !!(window.Telegram && window.Telegram.WebApp));
+      if (tierNow === "ultra" && !isAndroidWV) {
         tex.magFilter = THREE.LinearFilter;
         tex.minFilter = THREE.LinearMipmapLinearFilter;
         tex.generateMipmaps = true;
