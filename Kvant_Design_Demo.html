@@ -30,6 +30,42 @@
   .tab { text-align:center; font-size:0.72rem; color:#94a3b8; padding:3px 0; cursor:pointer; user-select:none; }
   .tab.active { color:#38bdf8; font-weight:700; }
 </style>
+
+<script>
+// KVANT_TIER: детектор мощности (dpr + pixels + cores + микро-бенчмарк), tier: low/medium/ultra
+(function(){
+  function quickGLBenchmark(ms){
+    try{
+      const c = document.createElement('canvas');
+      const gl = c.getContext('webgl2') || c.getContext('webgl');
+      if(!gl) return 0;
+      const t0 = performance.now(); let frames = 0;
+      while(performance.now() - t0 < ms){
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        frames++;
+      }
+      return Math.round((frames / ms) * 1000);
+    }catch(e){ return 0; }
+  }
+  const dpr = window.devicePixelRatio || 1;
+  const pixels = (screen.width||0) * (screen.height||0) * dpr * dpr;
+  const cores = navigator.hardwareConcurrency || 4;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const fps = quickGLBenchmark(150);
+  let highSignals = 0;
+  if(dpr >= 3) highSignals++;
+  if(pixels > 3000000) highSignals++;
+  if(cores >= 6) highSignals++;
+  if(isIOS && dpr >= 3) highSignals++;
+  let tier = 'low';
+  if(highSignals >= 2 && fps >= 50) tier = 'ultra';
+  else if(highSignals >= 1 || fps >= 40) tier = 'medium';
+  window.KVANT_TIER = tier;
+  window.KVANT_FPS = fps;
+  console.log('[KVANT_TIER]', tier, 'fps=', fps, 'dpr=', dpr, 'cores=', cores);
+})();
+</script>
+
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -91,6 +127,7 @@
     <div class="node" onclick="openBot('tariff_30')"><div><b>Стандарт • 30 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Безлимит • 3 устр.</div></div><span class="pill" style="color:#38bdf8;">1 200 ₽</span></div>
     <div class="node" onclick="openBot('tariff_90')"><div><b>Оптимальный • 90 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Выгода 20% • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">2 900 ₽</span></div>
     <div class="node" onclick="openBot('tariff_biz')"><div><b>Бизнес / Вахта • 30 дней</b><div style="font-size:0.72rem;color:#94a3b8;">SATCOM FEC + Multi-Path 3x</div></div><span class="pill" style="color:#38bdf8;">3 100 ₽</span></div>
+        <div class="node" onclick="openBot('tariff_365')"><div><b>Годовой Безлимит • 365 дней</b><div style="font-size:0.72rem;color:#94a3b8;">Максимальная выгода • 5 устр.</div></div><span class="pill" style="color:#38bdf8;">9 900 ₽</span></div>
   </div>
 
   <div id="view-2" class="panel" style="display:none;">
@@ -398,5 +435,26 @@ window.addEventListener("resize", () => {
 
 resumeWebGL();
 </script>
+
+<script>
+// KVANT_FPS_GUARD: динамический даунгрейд при <40 FPS, чтобы не грелось
+(function(){
+  let last = performance.now(), frames = 0;
+  function loop(now){
+    frames++;
+    if(now - last >= 5000){
+      const fps = Math.round(frames / ((now - last)/1000));
+      if(fps < 40 && window.KVANT_TIER === 'ultra'){
+        window.KVANT_TIER = 'medium';
+        console.log('[KVANT_FPS_GUARD] downgrade to medium, fps=', fps);
+      }
+      frames = 0; last = now;
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+
 </body>
 </html>
