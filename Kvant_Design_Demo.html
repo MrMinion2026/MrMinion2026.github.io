@@ -155,7 +155,11 @@ const tg = window.Telegram && window.Telegram.WebApp;
 
 function openBot(param) {
   const u = param ? (BOT_URL + "?start=" + param) : BOT_URL;
-  if (tg && tg.openTelegramLink) tg.openTelegramLink(u);
+  try {
+    if (tg && tg.openTelegramLink) { tg.openTelegramLink(u); return; }
+    if (tg && tg.openLink) { tg.openLink(u); return; }
+  } catch(e) {}
+  window.location.href = u;
   else window.open(u, "_blank");
 }
 
@@ -552,6 +556,30 @@ resumeWebGL();
     requestAnimationFrame(rot);
   }
   rot();
+})();
+</script>
+
+
+<script>
+// KVANT_WEBVIEW_CLOUDS: в Telegram WebView отключаем текстуру облаков (часто даёт «квадратики» в Android WebView)
+(function(){
+  const ua = (navigator.userAgent || '').toLowerCase();
+  const isWebView = ua.includes('wv') || ua.includes('telegram');
+  if (!isWebView) return;
+  // ждём, пока сцена/униформы появятся, и обнуляем облака
+  const t = setInterval(() => {
+    try {
+      if (window.__kvantScene) {
+        window.__kvantScene.traverse(o => {
+          if (o && o.material && o.material.uniforms && o.material.uniforms.uHasClouds) {
+            o.material.uniforms.uHasClouds.value = 0.0;
+          }
+        });
+        clearInterval(t);
+      }
+    } catch(e) {}
+  }, 300);
+  setTimeout(() => clearInterval(t), 8000);
 })();
 </script>
 
