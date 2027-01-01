@@ -70,7 +70,7 @@
 <script>
 // KVANT_DIAG: показывает ошибки на экране (временно, для диагностики)
 (function(){
-  function show(msg){
+  function show(msg){ try{ (window.showKvantDiag = window.showKvantDiag || show)(msg); }catch(e){};
     var el = document.getElementById("kvant-diag");
     if(!el){
       el = document.createElement("div");
@@ -80,6 +80,7 @@
     }
     el.textContent = msg.slice(0, 1200);
   }
+  window.showKvantDiag = show;
   window.addEventListener("error", function(e){
     show("ERROR: " + (e.message || "") + "\n" + (e.filename || "") + ":" + (e.lineno || ""));
   });
@@ -308,8 +309,18 @@ function applyUIState() {
 function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
 function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
 const canvas = document.getElementById("gl");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+let renderer = null;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+} catch (e) {
+  if (typeof showKvantDiag === "function") showKvantDiag("WebGL недоступен: " + (e && e.message ? e.message : e));
+  console.log("[KVANT] WebGL init failed:", e);
+}
+if (!renderer) {
+  // UI продолжает работать, 3D отключён
+  window.__kvantNoWebGL = true;
+}
+if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
 function __kvantApplyTier() {
   const tier = window.KVANT_TIER || 'medium';
@@ -318,12 +329,12 @@ function __kvantApplyTier() {
   if (tier === 'ultra') pr = Math.min(dpr, 2);
   else if (tier === 'medium') pr = Math.min(dpr, 1.5);
   else pr = 1;
-  try { renderer.setPixelRatio(pr); } catch(e) {}
+  try { if (renderer) renderer.setPixelRatio(pr); } catch(e) {}
   console.log('[KVANT_TIER_APPLY]', tier, 'pixelRatio=', pr);
 }
 setTimeout(__kvantApplyTier, 0);
 
-renderer.setSize(window.innerWidth, window.innerHeight, false);
+if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
 
 const scene = new THREE.Scene();
 window.__kvantScene = scene;
@@ -446,10 +457,11 @@ async function loadEarth() {
 }
 let rafId = null, lastTs = performance.now();
 function animate(ts) {
+  if (!renderer) return;
   if (document.hidden) { rafId = null; return; }
   uniforms.uTime.value += Math.min((ts - lastTs) * 0.001, 0.1);
   lastTs = ts;
-  renderer.render(scene, camera);
+  if (renderer) renderer.render(scene, camera);
   rafId = requestAnimationFrame(animate);
 }
 
@@ -463,10 +475,11 @@ function releaseWebGL() {
 }
 
 function resumeWebGL() {
+  if (!renderer) return;
   uniforms.uTexMix.value = uniforms.uHasDay.value = uniforms.uHasNight.value = uniforms.uHasClouds.value = 0.0;
   applyUIState();
-  try { __kvantApplyTier(); } catch(e) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  try { __kvantApplyTier(); } catch(e) { if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
+  if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
   lastTs = performance.now();
   if (rafId === null) rafId = requestAnimationFrame(animate);
@@ -475,8 +488,8 @@ function resumeWebGL() {
 
 document.addEventListener("visibilitychange", () => document.hidden ? releaseWebGL() : resumeWebGL());
 window.addEventListener("resize", () => {
-  try { __kvantApplyTier(); } catch(e) { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
-  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  try { __kvantApplyTier(); } catch(e) { if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
+  if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
 });
 
