@@ -430,7 +430,19 @@ function makeTex(blob, isSrgb) {
       URL.revokeObjectURL(u);
       const tex = new THREE.Texture(img);
       tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
-      tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+      const tierNow = window.KVANT_TIER || "medium";
+      const uaNow = (navigator.userAgent || "").toLowerCase();
+      const isWV = uaNow.includes("wv") || uaNow.includes("telegram") || (window.Telegram && window.Telegram.WebApp);
+      if (tierNow === "ultra" && !isWV) {
+        tex.magFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearMipmapLinearFilter;
+        tex.generateMipmaps = true;
+        try { tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); } catch(e) {}
+      } else {
+        tex.magFilter = THREE.LinearFilter;
+        tex.minFilter = THREE.LinearFilter;
+        tex.generateMipmaps = false;
+      }
       if (isSrgb && "SRGBColorSpace" in THREE) tex.colorSpace = THREE.SRGBColorSpace;
       else if (isSrgb) tex.encoding = THREE.sRGBEncoding;
       tex.needsUpdate = true; res(tex);
