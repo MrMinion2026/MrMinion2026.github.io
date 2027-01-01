@@ -306,7 +306,7 @@ function updateCam() {
 updateCam();
 
 const uniforms = {
-  uTime: { value: 0 }, uFresnel: { value: window.KVANT_TIER === 'ultra' ? 1.0 : 0.0 }, uSeason: { value: 0.0 }, uTexMix: { value: 0.0 },
+  uTime: { value: 0 }, uFresnel: { value: window.KVANT_TIER === 'ultra' ? 1.2 : 0.0 }, uSeason: { value: 0.0 }, uTexMix: { value: 0.0 },
   uHasDay: { value: 0.0 }, uHasNight: { value: 0.0 }, uHasClouds: { value: 0.0 },
   uDayMap: { value: null }, uNightMap: { value: null }, uCloudMap: { value: null },
   uSunDir: { value: new THREE.Vector3(0.75, 0.42, 0.51).normalize() }
@@ -333,7 +333,7 @@ const earthMat = new THREE.ShaderMaterial({
       vec2 d = vec2(0.0022, 0.0044);
       vec3 texDay = uHasDay > 0.5 ? (texture2D(uDayMap, uvDay).rgb + texture2D(uDayMap, uvDay + vec2(d.x, 0.0)).rgb + texture2D(uDayMap, uvDay + vec2(0.0, d.y)).rgb + texture2D(uDayMap, uvDay + d).rgb) * 0.25 : procDay;
       vec3 texNight = uHasNight > 0.5 ? texture2D(uNightMap, uvDay).rgb : procNight;
-      float cloud = uHasClouds > 0.5 ? texture2D(uCloudMap, uvCloud).r : smoothstep(0.55, 0.82, n) * 0.45;
+      float cloud = uHasClouds > 0.5 ? texture2D(uCloudMap, uvCloud).r : smoothstep(0.55, 0.82, n) * 0.65;
       vec3 dayCol = mix(procDay, mix(texDay, procDay, 0.28), uTexMix);
       vec3 nightCol = mix(procNight, texNight, uTexMix);
       float lat = abs(vUv.y - 0.5) * 2.0;
@@ -343,15 +343,16 @@ const earthMat = new THREE.ShaderMaterial({
       else { dayCol = mix(dayCol, dayCol * vec3(1.16, 0.94, 0.76), smoothstep(0.28, 0.65, lat) * 0.65); }
       vec3 H = normalize(uSunDir + V);
       dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
-      dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.72 * uTexMix);
-      vec3 col = mix(nightCol * 1.35, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
-      col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 3.2) * (0.35 + 0.65 * dayFactor);
+      dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.85 * uTexMix);
+      vec3 col = mix(nightCol * 1.6, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
+      col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 2.4) * (0.6 + 0.4 * dayFactor);
       gl_FragColor = vec4(col, 1.0);
     }`
 });
 
 const earth = new THREE.Mesh(new THREE.SphereGeometry(1.38, 64, 48), earthMat);
 earth.position.set(0, -0.78, 0);
+earth.rotation.y = Math.PI * 0.65;
 scene.add(earth);
 const CACHE_NAME = "kvant-earth-v13";
 const ASSETS = [
@@ -544,7 +545,7 @@ resumeWebGL();
       if(o && o.geometry && o.material && (o.material.uniforms || o.material.type === 'ShaderMaterial')){
         // вращаем объект Земли, если найден
         if(o !== window.__kvantScene){
-          o.rotation.y += 0.0003;
+          o.rotation.y += 0.0009;
         }
       }
     });
