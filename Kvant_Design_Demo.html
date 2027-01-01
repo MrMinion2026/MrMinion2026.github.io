@@ -401,10 +401,11 @@ earth.position.set(0, -0.78, 0);
 earth.rotation.y = Math.PI * 0.65;
 scene.add(earth);
 const CACHE_NAME = "kvant-earth-v13";
+const _isUltra = (window.KVANT_TIER === "ultra");
 const ASSETS = [
-  { url: "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
-  { url: "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
-  { url: "./assets/earth/earth_clouds.jpg", srgb: false, uni: "uCloudMap", flag: "uHasClouds" }
+  { url: _isUltra ? "./assets/earth/earth_day_4k.jpg" : "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
+  { url: _isUltra ? "./assets/earth/earth_night_4k.jpg" : "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
+  { url: _isUltra ? "./assets/earth/earth_clouds_2k.jpg" : "./assets/earth/earth_clouds.jpg", srgb: false, uni: "uCloudMap", flag: "uHasClouds" }
 ];
 let loadedTextures = [], loadAbort = null;
 
