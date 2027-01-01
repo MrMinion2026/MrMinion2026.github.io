@@ -316,6 +316,7 @@ try {
   if (typeof showKvantDiag === "function") showKvantDiag("WebGL недоступен: " + (e && e.message ? e.message : e));
   console.log("[KVANT] WebGL init failed:", e);
 }
+window.renderer = renderer;
 if (!renderer) {
   // UI продолжает работать, 3D отключён
   window.__kvantNoWebGL = true;
@@ -349,11 +350,13 @@ function updateCam() {
 updateCam();
 
 const uniforms = {
+
   uTime: { value: 0 }, uFresnel: { value: window.KVANT_TIER === 'ultra' ? 1.2 : 0.0 }, uSeason: { value: 0.0 }, uTexMix: { value: 0.0 },
   uHasDay: { value: 0.0 }, uHasNight: { value: 0.0 }, uHasClouds: { value: 0.0 },
   uDayMap: { value: null }, uNightMap: { value: null }, uCloudMap: { value: null },
   uSunDir: { value: new THREE.Vector3(0.75, 0.42, 0.51).normalize() }
 };
+window.uniforms = uniforms;
 
 const earthMat = new THREE.ShaderMaterial({
   uniforms,
@@ -626,6 +629,35 @@ resumeWebGL();
     var url = (param && param.length > 0) ? (base + "?start=" + encodeURIComponent(param)) : base;
     openUrl(url);
   }, true);
+})();
+</script>
+
+
+<script>
+// KVANT_PIXEL_GUARD: в Telegram WebView и десктоп-режиме снижаем pixelRatio и убираем текстуру облаков (без «квадратиков»)
+(function(){
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const isWebView = ua.includes("wv") || ua.includes("telegram");
+  const isDesktopMode = (window.innerWidth > 900) && ((window.devicePixelRatio || 1) > 1);
+  if (!isWebView && !isDesktopMode) return;
+
+  function applyGuard(){
+    try {
+      if (window.renderer && window.renderer.setPixelRatio) {
+        window.renderer.setPixelRatio(1);
+      }
+    } catch(e) {}
+    try {
+      if (window.uniforms && window.uniforms.uHasClouds) {
+        window.uniforms.uHasClouds.value = 0.0;
+      }
+    } catch(e) {}
+  }
+
+  applyGuard();
+  const t = setInterval(applyGuard, 500);
+  setTimeout(() => clearInterval(t), 8000);
+  window.addEventListener("resize", applyGuard);
 })();
 </script>
 
