@@ -560,26 +560,31 @@ resumeWebGL();
 </script>
 
 
+
+
 <script>
-// KVANT_WEBVIEW_CLOUDS: в Telegram WebView отключаем текстуру облаков (часто даёт «квадратики» в Android WebView)
+// KVANT_OPENBOT_DELEGATE: надёжное открытие бота по клику на любые элементы с onclick="openBot('...')"
 (function(){
-  const ua = (navigator.userAgent || '').toLowerCase();
-  const isWebView = ua.includes('wv') || ua.includes('telegram');
-  if (!isWebView) return;
-  // ждём, пока сцена/униформы появятся, и обнуляем облака
-  const t = setInterval(() => {
+  function openUrl(url){
     try {
-      if (window.__kvantScene) {
-        window.__kvantScene.traverse(o => {
-          if (o && o.material && o.material.uniforms && o.material.uniforms.uHasClouds) {
-            o.material.uniforms.uHasClouds.value = 0.0;
-          }
-        });
-        clearInterval(t);
+      if (window.Telegram && Telegram.WebApp) {
+        if (Telegram.WebApp.openTelegramLink) { Telegram.WebApp.openTelegramLink(url); return; }
+        if (Telegram.WebApp.openLink) { Telegram.WebApp.openLink(url); return; }
       }
     } catch(e) {}
-  }, 300);
-  setTimeout(() => clearInterval(t), 8000);
+    window.location.href = url;
+  }
+  document.addEventListener("click", function(ev){
+    var el = ev.target.closest ? ev.target.closest('[onclick*="openBot("]') : null;
+    if (!el) return;
+    var m = (el.getAttribute("onclick") || "").match(/openBot\('([^']*)'\)/);
+    if (!m) return;
+    ev.preventDefault();
+    var param = m[1];
+    var base = "https://t.me/kvant_sdwan_bot";
+    var url = (param && param.length > 0) ? (base + "?start=" + encodeURIComponent(param)) : base;
+    openUrl(url);
+  }, true);
 })();
 </script>
 
