@@ -444,6 +444,7 @@ async function loadEarth() {
   if (loadAbort) loadAbort.abort();
   loadAbort = new AbortController(); const sig = loadAbort.signal; const t0 = performance.now();
   for (let i = 0; i < ASSETS.length; i++) {
+    if (i === 2 && (window.__kvantIsWebView || (window.Telegram && window.Telegram.WebApp))) { continue; }
     if (sig.aborted || document.hidden) return;
     const rem = 8000 - (performance.now() - t0); if (rem <= 300) return;
     try {
@@ -497,6 +498,7 @@ window.addEventListener("resize", () => {
 });
 
 resumeWebGL();
+setTimeout(function(){ if (window.__kvantIsWebView && window.renderer) { try { window.renderer.setPixelRatio(1); } catch(e){} } if (window.__kvantIsWebView && window.uniforms && window.uniforms.uHasClouds) { try { window.uniforms.uHasClouds.value = 0.0; } catch(e){} } }, 300);
 </script>
 
 <script>
@@ -637,7 +639,9 @@ resumeWebGL();
 // KVANT_PIXEL_GUARD: в Telegram WebView и десктоп-режиме снижаем pixelRatio и убираем текстуру облаков (без «квадратиков»)
 (function(){
   const ua = (navigator.userAgent || "").toLowerCase();
-  const isWebView = ua.includes("wv") || ua.includes("telegram");
+  const isTelegramWebApp = !!(window.Telegram && window.Telegram.WebApp);
+  const isWebView = isTelegramWebApp || ua.includes("wv") || ua.includes("telegram");
+  window.__kvantIsWebView = isWebView;
   const isDesktopMode = (window.innerWidth > 900) && ((window.devicePixelRatio || 1) > 1);
   if (!isWebView && !isDesktopMode) return;
 
