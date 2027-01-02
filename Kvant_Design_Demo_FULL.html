@@ -102,22 +102,7 @@
           <div><div style="font-size:0.84rem;font-weight:700;" id="n0Title">Автовыбор (Автопилот)</div><div style="font-size:0.72rem;color:#94a3b8;" id="n0Sub">Автопереключение 24/7 • 3 потока</div></div>
           <span class="pill nping" style="color:#38bdf8;font-weight:700;">16 мс</span>
         </div>
-        <div class="node" onclick="selectNode(this, 18)">
-          <div><div style="font-size:0.84rem;font-weight:600;">🇳🇱 Нидерланды • Амстердам</div><div style="font-size:0.72rem;color:#94a3b8;">Каскад РФ • Нагрузка 14%</div></div>
-          <span class="pill nping">18 мс</span>
-        </div>
-        <div class="node" onclick="selectNode(this, 21)">
-          <div><div style="font-size:0.84rem;font-weight:600;">🇩🇪 Германия • Франкфурт</div><div style="font-size:0.72rem;color:#94a3b8;">Каскад РФ • Нагрузка 19%</div></div>
-          <span class="pill nping">21 мс</span>
-        </div>
-        <div class="node" onclick="selectNode(this, 14)">
-          <div><div style="font-size:0.84rem;font-weight:600;">🇫🇮 Финляндия • Хельсинки</div><div style="font-size:0.72rem;color:#94a3b8;">Северный мост • Нагрузка 11%</div></div>
-          <span class="pill nping">14 мс</span>
-        </div>
-        <div class="node" onclick="selectNode(this, 68)">
-          <div><div style="font-size:0.84rem;font-weight:600;">🇸🇬 Сингапур • Азия</div><div style="font-size:0.72rem;color:#94a3b8;">Резерв SATCOM • Нагрузка 22%</div></div>
-          <span class="pill nping">68 мс</span>
-        </div>
+
       </div>
     </div>
   </div>
@@ -186,7 +171,7 @@ if (tg) {
   tg.onEvent("viewportChanged", syncViewport);
 }
 syncViewport();
-canvas.addEventListener("webglcontextrestored", function(){ location.reload(); });
+
   window.addEventListener("resize", syncViewport);
 
 function haptic(type) {
@@ -242,13 +227,13 @@ const SEASONS = [
 ];
 const I18N = {
   ru:{ status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (1)", tariffs:"💎 Тарифы (100% функций везде)", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг", n0:"Автовыбор (Автопилот)", n0s:"Автопереключение 24/7 • 3 потока" },
-  en:{ status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (5)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping", n0:"Auto-Select (Autopilot)", n0s:"24/7 Auto-Failover • 3 Streams" },
-  zh:{ status:"已激活", days:"38 天", mode:"连接模式", ping:"延迟", banks:"本地直连", direct:"直连", t0:"网络", t1:"套餐", t2:"团队", t3:"账户", nodes:"🛰 卫星中继节点 (5)", tariffs:"💎 KVANT 套餐", team:"🎁 邀请奖励", profile:"👤 账户与设备", pbtn:"✦ 测速", n0:"智能自动切换", n0s:"24/7 自动切换 • 3 通道" },
+  en:{ status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (1)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping", n0:"Auto-Select (Autopilot)", n0s:"24/7 Auto-Failover • 3 Streams" },
+  zh:{ status:"已激活", days:"38 天", mode:"连接模式", ping:"延迟", banks:"本地直连", direct:"直连", t0:"网络", t1:"套餐", t2:"团队", t3:"账户", nodes:"🛰 卫星中继节点 (1)", tariffs:"💎 KVANT 套餐", team:"🎁 邀请奖励", profile:"👤 账户与设备", pbtn:"✦ 测速", n0:"智能自动切换", n0s:"24/7 自动切换 • 3 通道" },
   ar:{ status:"نشط", days:"38 يوم", mode:"وضع الاتصال", ping:"التأخير", banks:"البنوك", direct:"مباشر", t0:"الشبكة", t1:"الباقات", t2:"الفريق", t3:"الحساب", nodes:"🛰 عقد الاتصال الفضائية (5)", tariffs:"💎 باقات KVANT", team:"🎁 برنامج الشركاء", profile:"👤 الحساب والأجهزة", pbtn:"✦ فحص", n0:"اختيار تلقائي ذكي", n0s:"تبديل تلقائي 24/7 • 3 مسارات" },
-  es:{ status:"ACTIVO", days:"38 d.", mode:"Modo", ping:"Latencia", banks:"Bancos", direct:"Directo", t0:"Red", t1:"Planes", t2:"Equipo", t3:"Perfil", nodes:"🛰 Nodos de enlace (5)", tariffs:"💎 Planes KVANT", team:"🎁 Programa de socios", profile:"👤 Cuenta y dispositivos", pbtn:"✦ Ping", n0:"Selección automática", n0s:"Conmutación 24/7 • 3 flujos" },
-  de:{ status:"AKTIV", days:"38 T.", mode:"Modus", ping:"Latenz", banks:"Banken", direct:"Direkt", t0:"Netz", t1:"Tarife", t2:"Team", t3:"Konto", nodes:"🛰 Relaisknoten (5)", tariffs:"💎 KVANT Tarife", team:"🎁 Partnerprogramm", profile:"👤 Konto & Geräte", pbtn:"✦ Ping", n0:"Auto-Auswahl (Autopilot)", n0s:"24/7 Umschaltung • 3 Streams" },
-  fr:{ status:"ACTIF", days:"38 j.", mode:"Mode", ping:"Latence", banks:"Banques", direct:"Direct", t0:"Réseau", t1:"Offres", t2:"Équipe", t3:"Profil", nodes:"🛰 Nœuds relais (5)", tariffs:"💎 Offres KVANT", team:"🎁 Programme partenaire", profile:"👤 Compte et appareils", pbtn:"✦ Ping", n0:"Sélection auto (Pilote)", n0s:"Bascule 24/7 • 3 flux" },
-  tr:{ status:"AKTİF", days:"38 g.", mode:"Bağlantı", ping:"Gecikme", banks:"Bankalar", direct:"Doğrudan", t0:"Ağ", t1:"Planlar", t2:"Ekip", t3:"Hesap", nodes:"🛰 Röle Düğümleri (5)", tariffs:"💎 KVANT Planları", team:"🎁 Ortaklık Programı", profile:"👤 Hesap ve Cihazlar", pbtn:"✦ Ping", n0:"Otomatik Seçim", n0s:"7/24 Otomatik Geçiş • 3 Akış" }
+  es:{ status:"ACTIVO", days:"38 d.", mode:"Modo", ping:"Latencia", banks:"Bancos", direct:"Directo", t0:"Red", t1:"Planes", t2:"Equipo", t3:"Perfil", nodes:"🛰 Nodos de enlace (1)", tariffs:"💎 Planes KVANT", team:"🎁 Programa de socios", profile:"👤 Cuenta y dispositivos", pbtn:"✦ Ping", n0:"Selección automática", n0s:"Conmutación 24/7 • 3 flujos" },
+  de:{ status:"AKTIV", days:"38 T.", mode:"Modus", ping:"Latenz", banks:"Banken", direct:"Direkt", t0:"Netz", t1:"Tarife", t2:"Team", t3:"Konto", nodes:"🛰 Relaisknoten (1)", tariffs:"💎 KVANT Tarife", team:"🎁 Partnerprogramm", profile:"👤 Konto & Geräte", pbtn:"✦ Ping", n0:"Auto-Auswahl (Autopilot)", n0s:"24/7 Umschaltung • 3 Streams" },
+  fr:{ status:"ACTIF", days:"38 j.", mode:"Mode", ping:"Latence", banks:"Banques", direct:"Direct", t0:"Réseau", t1:"Offres", t2:"Équipe", t3:"Profil", nodes:"🛰 Nœuds relais (1)", tariffs:"💎 Offres KVANT", team:"🎁 Programme partenaire", profile:"👤 Compte et appareils", pbtn:"✦ Ping", n0:"Sélection auto (Pilote)", n0s:"Bascule 24/7 • 3 flux" },
+  tr:{ status:"AKTİF", days:"38 g.", mode:"Bağlantı", ping:"Gecikme", banks:"Bankalar", direct:"Doğrudan", t0:"Ağ", t1:"Planlar", t2:"Ekip", t3:"Hesap", nodes:"🛰 Röle Düğümleri (1)", tariffs:"💎 KVANT Planları", team:"🎁 Ortaklık Programı", profile:"👤 Hesap ve Cihazlar", pbtn:"✦ Ping", n0:"Otomatik Seçim", n0s:"7/24 Otomatik Geçiş • 3 Akış" }
 };
 
 const m = new Date().getMonth();
@@ -285,6 +270,8 @@ function applyUIState() {
 function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
 function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
 const canvas = document.getElementById("gl");
+canvas.addEventListener("webglcontextrestored", function(){ location.reload(); });
+
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
