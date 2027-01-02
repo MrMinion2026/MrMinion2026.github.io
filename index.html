@@ -197,7 +197,7 @@ document.addEventListener("click", function(e) {
   if (!a) return;
   if (window.Telegram && Telegram.WebApp && Telegram.WebApp.openTelegramLink) {
     e.preventDefault();
-    Telegram.WebApp.openTelegramLink(a.href);
+    Telegram.WebApp.openTelegramLink(a.href); setTimeout(function(){ Telegram.WebApp.close(); }, 150);
   }
 });
 </script>
