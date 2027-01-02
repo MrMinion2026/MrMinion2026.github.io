@@ -186,7 +186,8 @@ if (tg) {
   tg.onEvent("viewportChanged", syncViewport);
 }
 syncViewport();
-window.addEventListener("resize", syncViewport);
+canvas.addEventListener("webglcontextrestored", function(){ location.reload(); });
+  window.addEventListener("resize", syncViewport);
 
 function haptic(type) {
   if (!tg || !tg.HapticFeedback) return;
@@ -362,7 +363,7 @@ const earth = new THREE.Mesh(new THREE.SphereGeometry(1.38, 64, 48), earthMat);
 earth.position.set(0, -0.78, 0);
 earth.rotation.y = Math.PI * 0.65;
 scene.add(earth);
-const CACHE_NAME = "kvant-earth-v33";
+const CACHE_NAME = "kvant-earth-v9";
 const ASSETS = [
   { url: "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
   { url: "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
