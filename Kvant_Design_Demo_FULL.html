@@ -94,7 +94,7 @@
     </div>
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;font-weight:700;">
-        <span id="lblNodes">🛰 Узлы связи (5)</span>
+        <span id="lblNodes">🛰 Узлы связи (1)</span>
         <div style="display:flex;gap:5px;"><span class="pill" onclick="makeTelemetryCard()">📸 Пульс</span><span class="pill" id="pingBtn" onclick="runPing()">✦ Пинг</span></div>
       </div>
       <div id="nodes-list" ontouchmove="event.stopPropagation()" style="max-height:154px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin-top:4px;">
@@ -240,7 +240,7 @@ const SEASONS = [
   { ru:"🍂 Осень", en:"🍂 Autumn", zh:"🍂 秋季", ar:"🍂 خريف", es:"🍂 Otoño", de:"🍂 Herbst", fr:"🍂 Automne", tr:"🍂 Sonbahar", val:3.0 }
 ];
 const I18N = {
-  ru:{ status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (5)", tariffs:"💎 Тарифы (100% функций везде)", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг", n0:"Автовыбор (Автопилот)", n0s:"Автопереключение 24/7 • 3 потока" },
+  ru:{ status:"АКТИВЕН", days:"38 дн.", mode:"Режим связи", ping:"Задержка", banks:"Банки РФ", direct:"Напрямую", t0:"Контур", t1:"Тарифы", t2:"Команда", t3:"Кабинет", nodes:"🛰 Узлы связи (1)", tariffs:"💎 Тарифы (100% функций везде)", team:"🎁 Партнёрская программа", profile:"👤 Кабинет и устройства", pbtn:"✦ Пинг", n0:"Автовыбор (Автопилот)", n0s:"Автопереключение 24/7 • 3 потока" },
   en:{ status:"ACTIVE", days:"38 d.", mode:"Link Mode", ping:"Latency", banks:"RU Banks", direct:"Direct", t0:"Grid", t1:"Plans", t2:"Team", t3:"Account", nodes:"🛰 Relay Nodes (5)", tariffs:"💎 KVANT Shield Plans", team:"🎁 Partner Program", profile:"👤 Account & Devices", pbtn:"✦ Ping", n0:"Auto-Select (Autopilot)", n0s:"24/7 Auto-Failover • 3 Streams" },
   zh:{ status:"已激活", days:"38 天", mode:"连接模式", ping:"延迟", banks:"本地直连", direct:"直连", t0:"网络", t1:"套餐", t2:"团队", t3:"账户", nodes:"🛰 卫星中继节点 (5)", tariffs:"💎 KVANT 套餐", team:"🎁 邀请奖励", profile:"👤 账户与设备", pbtn:"✦ 测速", n0:"智能自动切换", n0s:"24/7 自动切换 • 3 通道" },
   ar:{ status:"نشط", days:"38 يوم", mode:"وضع الاتصال", ping:"التأخير", banks:"البنوك", direct:"مباشر", t0:"الشبكة", t1:"الباقات", t2:"الفريق", t3:"الحساب", nodes:"🛰 عقد الاتصال الفضائية (5)", tariffs:"💎 باقات KVANT", team:"🎁 برنامج الشركاء", profile:"👤 الحساب والأجهزة", pbtn:"✦ فحص", n0:"اختيار تلقائي ذكي", n0s:"تبديل تلقائي 24/7 • 3 مسارات" },
