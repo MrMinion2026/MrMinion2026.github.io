@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>KVANT Shield — Гибридный SD-WAN и спутниковый ускоритель связи</title>
+<title>KVANT Shield — Умный ускоритель связи: СБП без отключения, лифты, трасса и вахта</title>
 <style>
   :root { --bg:#030712; --card:rgba(15,23,42,0.78); --border:rgba(56,189,248,0.22); --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --accent2:#818cf8; --mint:#34d399; --gold:#fbbf24; }
   * { box-sizing: border-box; }
@@ -16,109 +16,125 @@
   .cta-row { display:flex; flex-wrap:wrap; gap:12px; }
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#030712; text-decoration:none; padding:15px 26px; border-radius:14px; font-weight:800; font-size:16px; box-shadow:0 10px 28px rgba(56,189,248,0.25); }
   .btn-sec { background:rgba(255,255,255,0.06); color:var(--text); border:1px solid rgba(255,255,255,0.16); box-shadow:none; }
-  .btn-sm { display:block; width:100%; text-align:center; margin-top:16px; padding:11px 16px; border-radius:12px; font-size:14px; font-weight:700; background:rgba(56,189,248,0.14); color:var(--accent); border:1px solid rgba(56,189,248,0.35); text-decoration:none; }
   .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(265px,1fr)); gap:16px; }
   .card { display:flex; flex-direction:column; justify-content:space-between; background:var(--card); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); padding:22px; border-radius:18px; border:1px solid var(--border); }
   .card h3 { margin:0 0 8px; font-size:18px; color:#f1f5f9; }
   .card p { margin:0; color:var(--muted); font-size:14px; }
-  .price { font-size:26px; font-weight:900; color:var(--accent); margin:10px 0; }
-  .footer { margin-top:64px; padding-top:26px; border-top:1px solid rgba(255,255,255,0.1); color:#64748b; font-size:12.5px; line-height:1.7; }
-  .footer-links { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:12px; }
-  .footer-links a { color:#94a3b8; text-decoration:none; border-bottom:1px dashed rgba(148,163,184,0.4); }
-  .footer-meta { color:#475569; font-size:12px; }
+  .auto-pill { display:inline-block; margin-top:10px; font-size:12px; color:var(--mint); background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.3); padding:3px 10px; border-radius:99px; }
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="badge">🛰️ SD-WAN v5.6 • SATCOM & 3G/4G Ready</div>
-  <h1>KVANT Shield — защищённый канал для нестабильной связи, спутника и вахты</h1>
-  <p class="subtitle">Каскадная маршрутизация с дублированием пакетов (Multi-Path 3x), адаптивной коррекцией ошибок (FEC) и умным раздельным туннелированием (1603 домена и 1323 подсети РФ напрямую).</p>
+  <div class="badge">⚡ Автоматический SD-WAN v5.6 • Работает 24/7 без ручного отключения</div>
+  <h1 id="heroTitle">KVANT Shield — интернет, который не нужно выключать на кассе и который тянет в лифте, на трассе и на вахте</h1>
+  <p class="subtitle" id="heroSub">Поставил один раз и забыл: Сбер, Т-Банк, СБП, Ozon и Госуслуги открываются напрямую за доли секунды, а звонки и видео пробиваются даже через слабый 3G, бетонный паркинг и спутниковый канал.</p>
   <div class="cta-row">
-    <a class="btn" href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot">🤖 Открыть @kvant_sdwan_bot</a>
-    <a class="btn btn-sec" href="Kvant_Design_Demo.html">🚀 3D-кокпит (Mini App)</a>
+    <a class="btn" href="https://t.me">🤖 Подключить за 30 секунд</a>
+    <a class="btn btn-sec" href="Kvant_Design_Demo_FULL.html">🚀 Открыть 3D-кокпит</a>
   </div>
-  <h2>🛡️ Ключевые технологии ядра</h2>
+
+  <h2 id="techTitle">🛡️ Что работает за вас на полном автомате</h2>
   <div class="grid">
-    <div class="card"><div><h3>🏦 Smart Split Tunneling РФ</h3><p>1603 сервиса и 1323 подсети РФ (Сбер, Т-Банк, ВТБ, Госуслуги, маркетплейсы) работают напрямую без обрыва сессий и без утечки DNS.</p></div></div>
-    <div class="card"><div><h3>🛰️ Оптимизация под SATCOM / 3G</h3><p>Динамический PMTUD/MSS, Jitter Buffer и автошейпер фонового видео сохраняют стабильный голос и мессенджеры при RTT до 600–800 мс.</p></div></div>
-    <div class="card"><div><h3>🔐 Zero-Knowledge Каскад</h3><p>Шифрование ChaCha20-Poly1305, защита от активного зондирования (TLS 1.3 Decoy) и полное отсутствие логирования целевых адресов.</p></div></div>
-    <div class="card"><div><h3>⚡ Быстрый авто-резерв</h3><p>Локальное принятие решения о переключении за микросекунды и сквозной переход на резервный мост без ручного переподключения.</p></div></div>
+    <div class="card">
+      <div>
+        <h3>🏦 СБП и Госуслуги без выключения</h3>
+        <p>Умный светофор (Smart Split РФ) сам пускает Сбер, Т-Банк, ВТБ, Альфу, СБП, Госуслуги и маркетплейсы напрямую. Никаких тормозов на кассе в очереди.</p>
+      </div>
+      <div><span class="auto-pill">✓ Автообновление списков РФ каждую ночь</span></div>
+    </div>
+    <div class="card">
+      <div>
+        <h3>📶 Связь в лифте, метро и на трассе</h3>
+        <p>Алгоритм коррекции ошибок (Adaptive FEC) и сжатые пакеты (MTU 1320) удерживают голосовые звонки и мессенджеры там, где у других висит «Соединение...».</p>
+      </div>
+      <div><span class="auto-pill">✓ Автоподстройка под 3G / LTE / SATCOM</span></div>
+    </div>
+    <div class="card">
+      <div>
+        <h3>📱 1 кнопка для iPhone и Android</h3>
+        <p>Без сложных настроек: после оплаты бот сразу выдаёт постоянную ссылку и QR-код для Happ, Streisand, Shadowrocket или v2rayNG. Ключ не слетает при продлении.</p>
+      </div>
+      <div><span class="auto-pill">✓ Автовыдача за 15 секунд 24/7</span></div>
+    </div>
+    <div class="card">
+      <div>
+        <h3>🔐 Полная конфиденциальность</h3>
+        <p>Zero-Knowledge каскад с маскировкой под обычный защищённый веб-трафик (TLS 1.3) и нулевым логированием посещаемых адресов.</p>
+      </div>
+      <div><span class="auto-pill">✓ Шифрование ChaCha20-Poly1305</span></div>
+    </div>
   </div>
-  <h2 id="tariffs" style="margin-top:44px;font-size:1.5rem;color:#f8fafc;">💎 Тарифы и подключение</h2>
+  <h2 id="tariffs" style="margin-top:44px;font-size:1.5rem;color:#f8fafc;">💎 Тарифы и автоподключение</h2>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px;">
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:20px;">
       <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Старт • 5 дней</div>
       <div style="font-size:1.5rem;font-weight:700;margin:8px 0;">390 ₽ <span style="font-size:0.95rem;color:#94a3b8;">/ 5 USDT</span></div>
-      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Полный тест канала, Smart Split Tunneling РФ и до 3 устройств.</p>
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot?start=tariff_trial" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Подключить тест</a>
+      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Полный тест скорости, СБП и банки РФ напрямую, до 3 устройств.</p>
+      <a href="https://t.me" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Подключить тест</a>
     </div>
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:20px;">
       <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Стандарт • 30 дней</div>
       <div style="font-size:1.5rem;font-weight:700;margin:8px 0;">1 200 ₽ <span style="font-size:0.95rem;color:#94a3b8;">/ 15 USDT</span></div>
-      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Безлимитный трафик, до 3 устройств и автовыбор скоростного моста.</p>
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot?start=tariff_30" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Выбрать 30 дней</a>
+      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Безлимитный трафик на каждый день для города и дома, до 3 устройств.</p>
+      <a href="https://t.me" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Выбрать 30 дней</a>
     </div>
     <div style="background:#0f172a;border:1px solid #38bdf8;border-radius:14px;padding:20px;">
       <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Оптимальный • 90 дней</div>
       <div style="font-size:1.5rem;font-weight:700;margin:8px 0;">2 900 ₽ <span style="font-size:0.95rem;color:#94a3b8;">/ 36 USDT</span></div>
-      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Выгода 20%, до 5 устройств и приоритет маршрутизации в час пик.</p>
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot?start=tariff_90" style="display:block;text-align:center;background:#0284c7;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Выбрать 90 дней</a>
+      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Выгода 20%, до 5 устройств (телефоны, планшет, Smart TV) и приоритет в час пик.</p>
+      <a href="https://t.me" style="display:block;text-align:center;background:#0284c7;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Выбрать 90 дней</a>
     </div>
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:20px;">
-      <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Бизнес / Вахта • 30 дней</div>
+      <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Вахта / Трасса • 30 дней</div>
       <div style="font-size:1.5rem;font-weight:700;margin:8px 0;">3 100 ₽ <span style="font-size:0.95rem;color:#94a3b8;">/ 38 USDT</span></div>
-      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Режим SATCOM / 3G (FEC + Multi-Path 3x) и до 7 устройств.</p>
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot?start=tariff_biz" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Подключить Вахту</a>
+      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Усиленный режим SATCOM / 3G (FEC + Multi-Path 3x) и до 7 устройств на бригаду.</p>
+      <a href="https://t.me" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Подключить Вахту</a>
     </div>
     <div style="background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:20px;">
       <div style="color:#38bdf8;font-weight:600;font-size:0.9rem;">Годовой Безлимит • 365 дней</div>
       <div style="font-size:1.5rem;font-weight:700;margin:8px 0;">9 900 ₽ <span style="font-size:0.95rem;color:#94a3b8;">/ 120 USDT</span></div>
-      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Максимальный приоритет SATCOM, до 7 устройств и фиксация цены на год.</p>
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot?start=tariff_365" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Оформить на год</a>
+      <p style="color:#cbd5e1;font-size:0.9rem;min-height:42px;">Поставил и забыл на год: максимальный приоритет, до 7 устройств для всей семьи.</p>
+      <a href="https://t.me" style="display:block;text-align:center;background:#1e293b;color:#f8fafc;padding:10px;border-radius:8px;text-decoration:none;font-weight:600;margin-top:12px;">Оформить на год</a>
     </div>
   </div>
   
   <section id="satcom-info" style="margin-top:36px;background:rgba(15,23,42,0.88);border:1px solid rgba(56,189,248,0.28);border-radius:16px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,0.35);">
     <h2 style="margin:0 0 12px 0;font-size:1.25rem;color:#38bdf8;display:flex;align-items:center;gap:8px;">🛰 Спутниковый интернет и KVANT Shield</h2>
     <p style="margin:0 0 14px 0;color:#e2e8f0;line-height:1.55;font-size:0.95rem;">
-      <b>KVANT Shield не продаёт спутниковый интернет и не является спутниковым оператором.</b> Сервис работает как интеллектуальная подписка-надстройка поверх уже подключённого канала — спутникового, 3G/4G или проводного.
+      <b>KVANT Shield не продаёт спутниковый интернет и не является спутниковым оператором.</b> Сервис работает как автоматическая подписка-надстройка поверх любого вашего канала — спутникового, 3G/4G или домашнего Wi-Fi.
     </p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:16px;">
       <div style="background:rgba(30,41,59,0.7);border:1px solid #334155;border-radius:12px;padding:14px;">
         <div style="font-weight:700;color:#f8fafc;margin-bottom:6px;">📡 GEO (геостационарные спутники)</div>
         <div style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;">
-          <b>Ямал-601, Экспресс-АМУ1 / АМ5 / АМУ7</b> (RTT ~600 мс). Подходят для веба, мессенджеров, банков РФ, Госуслуг и почты; голос — терпимо (FEC + Jitter Buffer); онлайн-игры — нет.
+          <b>Ямал-601, Экспресс-АМУ1 / АМ5 / АМУ7</b> (RTT ~600 мс). Подходят для веба, мессенджеров, банков РФ, Госуслуг и почты; голос стабилизируется через FEC + Jitter Buffer.
         </div>
       </div>
       <div style="background:rgba(30,41,59,0.7);border:1px solid #334155;border-radius:12px;padding:14px;">
         <div style="font-weight:700;color:#f8fafc;margin-bottom:6px;">🚀 LEO (низкоорбитальные спутники)</div>
         <div style="font-size:0.88rem;color:#cbd5e1;line-height:1.5;">
-          <b>«Рассвет» (Бюро 1440)</b> (RTT ~40–70 мс, близко к домашнему интернету). Массовые тарифы для частных лиц ожидаются с 2027–2028 гг.
+          <b>«Рассвет» (Бюро 1440)</b> (RTT ~40–70 мс, близко к домашнему интернету). Массовые тарифы для частных лиц ожидаются с 2027+ гг.
         </div>
       </div>
     </div>
     <div style="background:rgba(2,132,199,0.12);border-left:3px solid #38bdf8;border-radius:8px;padding:12px 14px;margin-bottom:14px;">
-      <div style="font-weight:700;color:#f8fafc;margin-bottom:6px;font-size:0.93rem;">Как подключиться:</div>
+      <div style="font-weight:700;color:#f8fafc;margin-bottom:6px;font-size:0.93rem;">Как подключиться за 3 шага:</div>
       <ol style="margin:0;padding-left:18px;color:#e2e8f0;font-size:0.88rem;line-height:1.55;">
-        <li>Сначала оформите спутниковый интернет у оператора (Газпром Космические Системы, Konnect/Триколор, AltegroSky и др.) и установите терминал.</li>
-        <li>Затем купите подписку KVANT Shield в <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz" onclick="setTimeout(function(){window.location.href='tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz'}, 600);" style="color:#38bdf8;text-decoration:none;font-weight:600;">@kvant_sdwan_bot</a> (для спутника/3G оптимален тариф <b>«Бизнес / Вахта»</b> с профилем SATCOM FEC + Multi-Path 3x; технически подойдёт любой тариф).</li>
-        <li>Вставьте выданную ссылку или QR-код в клиент (Happ, Streisand, Shadowrocket, V2Box, v2rayNG) и нажмите <b>«Подключить»</b>.</li>
+        <li>Подключитесь к любому интернету (домашний Wi-Fi, мобильная сеть или спутниковый терминал).</li>
+        <li>Оформите подписку в <a href="https://t.me" style="color:#38bdf8;text-decoration:none;font-weight:600;">@kvant_sdwan_bot</a> — бот автоматически выдаст ключ и QR-код через 15 секунд.</li>
+        <li>Отсканируйте QR или вставьте ссылку в <b>Happ, Streisand, Shadowrocket, V2Box или v2rayNG</b> и нажмите «Подключить».</li>
       </ol>
     </div>
-    <p style="margin:0 0 14px 0;color:#94a3b8;font-size:0.85rem;line-height:1.5;">
-      <b>Важно:</b> без рабочего спутникового интернета KVANT Shield не создаст канал. Если у вас уже есть спутниковый терминал и тариф — KVANT Shield добавит стабильность, прямой доступ к банкам РФ/Госуслугам и сохранение сессии при смене луча.
-    </p>
-    <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz" onclick="setTimeout(function(){window.location.href='tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz'}, 600);" style="display:inline-block;background:#0284c7;color:#ffffff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.92rem;">Подключить «Бизнес / Вахта» для спутника →</a>
+    <a href="https://t.me" style="display:inline-block;background:#0284c7;color:#ffffff;padding:10px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:0.92rem;">Подключить режим «Вахта / Трасса» →</a>
   </section>
 
   <footer style="margin-top:48px;padding-top:20px;border-top:1px solid #1e293b;color:#64748b;font-size:0.85rem;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;">
-    <div>KVANT Shield • SD-WAN v5.6</div>
+    <div>KVANT Shield • Автоматический SD-WAN v5.6</div>
     <div style="display:flex;flex-wrap:wrap;gap:14px;">
-      <a href="tg://resolve?domain=kvant_sdwan_bot&start=tariff_biz/kvant_sdwan_bot" style="color:#94a3b8;text-decoration:none;">Telegram-бот</a>
-      <a href="Kvant_Design_Demo.html" style="color:#94a3b8;text-decoration:none;">3D-кокпит</a>
+      <a href="https://t.me" style="color:#94a3b8;text-decoration:none;">Telegram-бот</a>
+      <a href="Kvant_Design_Demo_FULL.html" style="color:#94a3b8;text-decoration:none;">3D-кокпит</a>
       <a href="terms.html" style="color:#94a3b8;text-decoration:none;">Публичная оферта</a>
       <a href="privacy.html" style="color:#94a3b8;text-decoration:none;">Конфиденциальность</a>
-      <a href="pdf.html" style="color:#94a3b8;text-decoration:none;">PDF Studio PRO</a>
     </div>
   </footer>
 </div>
@@ -130,14 +146,14 @@
 const SLANGS = ["ru","en","zh","ar","es","de","fr","tr"];
 const SBADGE = {ru:"🇷🇺 RU",en:"🇬🇧 EN",zh:"🇨🇳 ZH",ar:"🇦🇪 AR",es:"🇪🇸 ES",de:"🇩🇪 DE",fr:"🇫🇷 FR",tr:"🇹🇷 TR"};
 const STXT = {
-  ru:{tariffs:"💎 Тарифы и подключение",sub:"Гибридный SD-WAN / SATCOM-ускоритель нового поколения",tech:"🛡️ Ключевые технологии ядра"},
-  en:{tariffs:"💎 Plans & Connection",sub:"Next-gen Hybrid SD-WAN / SATCOM Accelerator",tech:"🛡️ Core Engine Technologies"},
-  zh:{tariffs:"💎 套餐与连接",sub:"新一代混合 SD-WAN / 卫星通信加速器",tech:"🛡️ 核心引擎技术"},
-  ar:{tariffs:"💎 الباقات والاتصال",sub:"مسرّع SD-WAN / SATCOM الهجين من الجيل الجديد",tech:"🛡️ تقنيات النواة الأساسية"},
-  es:{tariffs:"💎 Planes y conexión",sub:"Acelerador híbrido SD-WAN / SATCOM de nueva generación",tech:"🛡️ Tecnologías clave del núcleo"},
-  de:{tariffs:"💎 Tarife & Verbindung",sub:"Hybrider SD-WAN / SATCOM-Beschleuniger der nächsten Generation",tech:"🛡️ Kerntechnologien"},
-  fr:{tariffs:"💎 Offres et connexion",sub:"Accélérateur hybride SD-WAN / SATCOM nouvelle génération",tech:"🛡️ Technologies clés du noyau"},
-  tr:{tariffs:"💎 Planlar ve Bağlantı",sub:"Yeni Nesil Hibrit SD-WAN / SATCOM Hızlandırıcı",tech:"🛡️ Çekirdek Teknolojiler"}
+  ru:{tariffs:"💎 Тарифы и автоподключение",tech:"🛡️ Что работает за вас на полном автомате"},
+  en:{tariffs:"💎 Plans & Auto-Connect",tech:"🛡️ What Works Automatically for You"},
+  zh:{tariffs:"💎 套餐与自动连接",tech:"🛡️ 全自动核心功能"},
+  ar:{tariffs:"💎 الباقات والاتصال التلقائي",tech:"🛡️ ما يعمل تلقائياً من أجلك"},
+  es:{tariffs:"💎 Planes y conexión automática",tech:"🛡️ Lo que funciona en piloto automático"},
+  de:{tariffs:"💎 Tarife & Auto-Verbindung",tech:"🛡️ Was vollautomatisch für Sie arbeitet"},
+  fr:{tariffs:"💎 Offres et connexion auto",tech:"🛡️ Ce qui fonctionne en pilote automatique"},
+  tr:{tariffs:"💎 Planlar ve Otomatik Bağlantı",tech:"🛡️ Sizin İçin Otomatik Çalışanlar"}
 };
 let sCur = localStorage.getItem("kvant_lang") || ((navigator.language||"ru").slice(0,2).toLowerCase());
 if (!SLANGS.includes(sCur)) sCur = "ru";
@@ -145,8 +161,7 @@ function applySiteLang() {
   document.documentElement.dir = (sCur === "ar") ? "rtl" : "ltr";
   const b = document.getElementById("siteLangBtn"); if (b) b.textContent = SBADGE[sCur];
   const h = document.getElementById("tariffs"); if (h) h.textContent = STXT[sCur].tariffs;
-  const p = document.querySelector("p"); if (p && p.textContent.includes("SD-WAN")) p.textContent = STXT[sCur].sub;
-  document.querySelectorAll("h2").forEach(el => { if (el.id !== "tariffs") el.textContent = STXT[sCur].tech; });
+  const t = document.getElementById("techTitle"); if (t) t.textContent = STXT[sCur].tech;
 }
 function cycleSiteLang() {
   sCur = SLANGS[(SLANGS.indexOf(sCur) + 1) % SLANGS.length];

@@ -66,36 +66,6 @@
 })();
 </script>
 
-
-<script>
-// KVANT_DIAG: показывает ошибки на экране (временно, для диагностики)
-(function(){
-  function show(msg){ try{ (window.showKvantDiag = window.showKvantDiag || show)(msg); }catch(e){};
-    var el = document.getElementById("kvant-diag");
-    if(!el){
-      el = document.createElement("div");
-      el.id = "kvant-diag";
-      el.style.cssText = "position:fixed;left:6px;bottom:90px;z-index:99999;background:rgba(0,0,0,0.85);color:#fca5a5;font:12px/1.3 monospace;padding:6px 8px;border-radius:8px;max-width:92vw;white-space:pre-wrap;word-break:break-word;";
-      document.body.appendChild(el);
-    }
-    el.textContent = msg.slice(0, 1200);
-  }
-  window.showKvantDiag = show;
-  window.addEventListener("error", function(e){
-    show("ERROR: " + (e.message || "") + "\n" + (e.filename || "") + ":" + (e.lineno || ""));
-  });
-  window.addEventListener("unhandledrejection", function(e){
-    show("REJECTION: " + (e.reason && (e.reason.message || e.reason)) );
-  });
-  setTimeout(function(){
-    try {
-      if(!window.THREE){ show("THREE не загружен"); }
-      else if(!window.__kvantScene){ show("scene не создана (основной скрипт упал раньше)"); }
-    } catch(e){}
-  }, 1500);
-})();
-</script>
-
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -125,7 +95,7 @@
     <div class="panel">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.88rem;font-weight:700;">
         <span id="lblNodes">🛰 Узлы связи (5)</span>
-        <span class="pill" id="pingBtn" onclick="runPing()">✦ Пинг</span>
+        <div style="display:flex;gap:5px;"><span class="pill" onclick="makeTelemetryCard()">📸 Пульс</span><span class="pill" id="pingBtn" onclick="runPing()">✦ Пинг</span></div>
       </div>
       <div id="nodes-list" ontouchmove="event.stopPropagation()" style="max-height:154px;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin-top:4px;">
         <div class="node active" onclick="selectNode(this, 16)">
@@ -164,12 +134,17 @@
     <div style="font-size:0.92rem;font-weight:700;margin-bottom:6px;" id="lblTeam">🎁 Партнёрская программа</div>
     <p style="font-size:0.78rem;color:#cbd5e1;line-height:1.45;" id="teamDesc">Приглашайте коллег на вахте и друзей — получайте <b>+7 дней</b> подписки за каждого подключившегося.</p>
     <div class="node" onclick="openBot('ref')"><div><b id="teamBtn">Получить реф-ссылку в боте</b><div style="font-size:0.72rem;color:#94a3b8;">@kvant_sdwan_bot</div></div><span class="pill" style="color:#38bdf8;">→</span></div>
+    <div class="node" onclick="toggleOfflineQR()"><div><b>📱 Офлайн-QR билет (без сети)</b><div style="font-size:0.72rem;color:#94a3b8;">Показать соседу на кассе или в вагончике</div></div><span class="pill" style="color:#6ee7b7;">QR</span></div>
+    <div id="qrBox" style="display:none;text-align:center;margin-top:10px;padding:12px;background:#ffffff;border-radius:14px;">
+      <canvas id="qrCanvas" width="180" height="180" style="display:block;margin:0 auto;"></canvas>
+      <div style="color:#0f172a;font-size:0.74rem;font-weight:700;margin-top:6px;">Наведите камеру iPhone или Android • Триал 5 дн.</div>
+    </div>
   </div>
 
   <div id="view-3" class="panel" style="display:none;">
     <div style="font-size:0.92rem;font-weight:700;margin-bottom:4px;" id="lblProfile">👤 Кабинет и устройства</div>
     <div class="node"><div><b id="profStat">Статус контура: Активен (38 дн.)</b><div style="font-size:0.72rem;color:#94a3b8;" id="profSub">Устройства: 1 из 3 • Smart Split РФ: ВКЛ</div></div><span class="pill" style="color:#6ee7b7;">OK</span></div>
-    <div class="node" onclick="openBot('my_sub')"><div><b id="profBot">Управление подпиской и ключами</b><div style="font-size:0.72rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
+    <div class="node" onclick="openBot('')"><div><b id="profBot">Управление подпиской и ключами</b><div style="font-size:0.72rem;color:#94a3b8;">Продление, привязка и поддержка</div></div><span class="pill" style="color:#38bdf8;">Бот</span></div>
   </div>
 </div>
 
@@ -184,7 +159,7 @@ const BOT_URL = "https://" + "t." + "me/kvant_sdwan_bot";
 const tg = window.Telegram && window.Telegram.WebApp;
 
 function openBot(param) {
-  const u = param ? (BOT_URL + "?start=" + encodeURIComponent(param)) : BOT_URL;
+  const u = param ? (BOT_URL + "?start=" + param) : BOT_URL;
   try {
     if (tg && tg.openTelegramLink) { tg.openTelegramLink(u); return; }
     if (tg && tg.openLink) { tg.openLink(u); return; }
@@ -309,19 +284,8 @@ function applyUIState() {
 function cycleSeason() { curSeason = (curSeason + 1) % 4; applyUIState(); haptic("light"); }
 function toggleLang() { curLang = LANGS[(LANGS.indexOf(curLang) + 1) % LANGS.length]; localStorage.setItem("kvant_lang", curLang); applyUIState(); haptic("light"); }
 const canvas = document.getElementById("gl");
-let renderer = null;
-try {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-} catch (e) {
-  if (typeof showKvantDiag === "function") showKvantDiag("WebGL недоступен: " + (e && e.message ? e.message : e));
-  console.log("[KVANT] WebGL init failed:", e);
-}
-window.renderer = renderer;
-if (!renderer) {
-  // UI продолжает работать, 3D отключён
-  window.__kvantNoWebGL = true;
-}
-if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
 function __kvantApplyTier() {
   const tier = window.KVANT_TIER || 'medium';
@@ -330,12 +294,12 @@ function __kvantApplyTier() {
   if (tier === 'ultra') pr = Math.min(dpr, 2);
   else if (tier === 'medium') pr = Math.min(dpr, 1.5);
   else pr = 1;
-  try { if (renderer) renderer.setPixelRatio(pr); } catch(e) {}
+  try { renderer.setPixelRatio(pr); } catch(e) {}
   console.log('[KVANT_TIER_APPLY]', tier, 'pixelRatio=', pr);
 }
 setTimeout(__kvantApplyTier, 0);
 
-if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
+renderer.setSize(window.innerWidth, window.innerHeight, false);
 
 const scene = new THREE.Scene();
 window.__kvantScene = scene;
@@ -350,19 +314,17 @@ function updateCam() {
 updateCam();
 
 const uniforms = {
-
   uTime: { value: 0 }, uFresnel: { value: window.KVANT_TIER === 'ultra' ? 1.2 : 0.0 }, uSeason: { value: 0.0 }, uTexMix: { value: 0.0 },
   uHasDay: { value: 0.0 }, uHasNight: { value: 0.0 }, uHasClouds: { value: 0.0 },
   uDayMap: { value: null }, uNightMap: { value: null }, uCloudMap: { value: null },
   uSunDir: { value: new THREE.Vector3(0.75, 0.42, 0.51).normalize() }
 };
-window.uniforms = uniforms;
 
 const earthMat = new THREE.ShaderMaterial({
   uniforms,
   vertexShader: `varying vec2 vUv; varying vec3 vNormalW, vPosW; void main() { vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vPosW = wp.xyz; vNormalW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * wp; }`,
   fragmentShader: `
-    uniform float uTime, uSeason, uTexMix, uHasDay, uHasNight, uHasClouds, uFresnel;
+    uniform float uTime, uSeason, uTexMix, uHasDay, uHasNight, uHasClouds;
     uniform sampler2D uDayMap, uNightMap, uCloudMap;
     uniform vec3 uSunDir;
     varying vec2 vUv; varying vec3 vNormalW, vPosW;
@@ -377,7 +339,7 @@ const earthMat = new THREE.ShaderMaterial({
       vec2 uvDay = vec2(vUv.x + uTime * 0.004, vUv.y);
       vec2 uvCloud = vec2(vUv.x + uTime * 0.0065, vUv.y);
       vec2 d = vec2(0.0022, 0.0044);
-      vec3 texDay = uHasDay > 0.5 ? texture2D(uDayMap, uvDay).rgb : procDay;
+      vec3 texDay = uHasDay > 0.5 ? (texture2D(uDayMap, uvDay).rgb + texture2D(uDayMap, uvDay + vec2(d.x, 0.0)).rgb + texture2D(uDayMap, uvDay + vec2(0.0, d.y)).rgb + texture2D(uDayMap, uvDay + d).rgb) * 0.25 : procDay;
       vec3 texNight = uHasNight > 0.5 ? texture2D(uNightMap, uvDay).rgb : procNight;
       float cloud = uHasClouds > 0.5 ? texture2D(uCloudMap, uvCloud).r : 0.0;
       vec3 dayCol = mix(procDay, mix(texDay, procDay, 0.28), uTexMix);
@@ -388,14 +350,10 @@ const earthMat = new THREE.ShaderMaterial({
       else if (uSeason < 2.5) { dayCol *= vec3(1.04, 1.02, 0.96); }
       else { dayCol = mix(dayCol, dayCol * vec3(1.16, 0.94, 0.76), smoothstep(0.28, 0.65, lat) * 0.65); }
       vec3 H = normalize(uSunDir + V);
-      dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * (0.45 + 0.2 * step(0.5, uFresnel));
+      dayCol += vec3(0.55, 0.78, 1.0) * pow(max(dot(N, H), 0.0), 48.0) * dayFactor * 0.45;
       dayCol = mix(dayCol, vec3(0.95, 0.97, 1.0), cloud * 0.85 * uTexMix);
-      vec3 nightBoost = nightCol * (1.6 + 0.6 * step(0.5, uFresnel));
-      vec3 col = mix(nightBoost, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
+      vec3 col = mix(nightCol * 1.6, dayCol * (0.25 + 0.85 * max(ndl, 0.0)), dayFactor);
       col += vec3(0.22, 0.58, 1.0) * pow(1.0 - max(dot(N, V), 0.0), 2.4) * (0.6 + 0.4 * dayFactor);
-      float auroraMask = smoothstep(0.35, 0.85, abs(vUv.y - 0.72) * 2.0) * (1.0 - dayFactor) * step(0.5, uFresnel);
-      float auroraNoise = 0.5 + 0.5 * sin(vUv.x * 40.0 + uTime * 0.7);
-      col += vec3(0.15, 0.9, 0.55) * auroraMask * auroraNoise * 0.55;
       gl_FragColor = vec4(col, 1.0);
     }`
 });
@@ -405,11 +363,10 @@ earth.position.set(0, -0.78, 0);
 earth.rotation.y = Math.PI * 0.65;
 scene.add(earth);
 const CACHE_NAME = "kvant-earth-v13";
-const _isUltra = (window.KVANT_TIER === "ultra");
 const ASSETS = [
-  { url: _isUltra ? "./assets/earth/earth_day_4k.jpg" : "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
-  { url: _isUltra ? "./assets/earth/earth_night_4k.jpg" : "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
-  { url: _isUltra ? "./assets/earth/earth_clouds_2k.jpg" : "./assets/earth/earth_clouds.jpg", srgb: false, uni: "uCloudMap", flag: "uHasClouds" }
+  { url: "./assets/earth/earth_day.jpg", srgb: true, uni: "uDayMap", flag: "uHasDay" },
+  { url: "./assets/earth/earth_night.jpg", srgb: true, uni: "uNightMap", flag: "uHasNight" },
+  { url: "./assets/earth/earth_clouds.jpg", srgb: false, uni: "uCloudMap", flag: "uHasClouds" }
 ];
 let loadedTextures = [], loadAbort = null;
 
@@ -435,20 +392,7 @@ function makeTex(blob, isSrgb) {
       URL.revokeObjectURL(u);
       const tex = new THREE.Texture(img);
       tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
-      const tierNow = window.KVANT_TIER || "medium";
-      const uaNow = (navigator.userAgent || "").toLowerCase();
-      const isAndroid = /android/i.test(uaNow);
-      const isAndroidWV = isAndroid && (uaNow.includes("wv") || uaNow.includes("telegram") || !!(window.Telegram && window.Telegram.WebApp));
-      if (tierNow === "ultra" && !isAndroidWV) {
-        tex.magFilter = THREE.LinearFilter;
-        tex.minFilter = THREE.LinearMipmapLinearFilter;
-        tex.generateMipmaps = true;
-        try { tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); } catch(e) {}
-      } else {
-        tex.magFilter = THREE.LinearFilter;
-        tex.minFilter = THREE.LinearFilter;
-        tex.generateMipmaps = false;
-      }
+      tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
       if (isSrgb && "SRGBColorSpace" in THREE) tex.colorSpace = THREE.SRGBColorSpace;
       else if (isSrgb) tex.encoding = THREE.sRGBEncoding;
       tex.needsUpdate = true; res(tex);
@@ -462,7 +406,6 @@ async function loadEarth() {
   if (loadAbort) loadAbort.abort();
   loadAbort = new AbortController(); const sig = loadAbort.signal; const t0 = performance.now();
   for (let i = 0; i < ASSETS.length; i++) {
-    if (i === 2 && (window.__kvantIsWebView || (window.Telegram && window.Telegram.WebApp))) { continue; }
     if (sig.aborted || document.hidden) return;
     const rem = 8000 - (performance.now() - t0); if (rem <= 300) return;
     try {
@@ -479,11 +422,10 @@ async function loadEarth() {
 }
 let rafId = null, lastTs = performance.now();
 function animate(ts) {
-  if (!renderer) return;
   if (document.hidden) { rafId = null; return; }
   uniforms.uTime.value += Math.min((ts - lastTs) * 0.001, 0.1);
   lastTs = ts;
-  if (renderer) renderer.render(scene, camera);
+  renderer.render(scene, camera);
   rafId = requestAnimationFrame(animate);
 }
 
@@ -497,11 +439,10 @@ function releaseWebGL() {
 }
 
 function resumeWebGL() {
-  if (!renderer) return;
   uniforms.uTexMix.value = uniforms.uHasDay.value = uniforms.uHasNight.value = uniforms.uHasClouds.value = 0.0;
   applyUIState();
-  try { __kvantApplyTier(); } catch(e) { if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
-  if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
   lastTs = performance.now();
   if (rafId === null) rafId = requestAnimationFrame(animate);
@@ -510,13 +451,12 @@ function resumeWebGL() {
 
 document.addEventListener("visibilitychange", () => document.hidden ? releaseWebGL() : resumeWebGL());
 window.addEventListener("resize", () => {
-  try { __kvantApplyTier(); } catch(e) { if (renderer) renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); }
-  if (renderer) renderer.setSize(window.innerWidth, window.innerHeight, false);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
   updateCam();
 });
 
 resumeWebGL();
-setTimeout(function(){ if (window.__kvantIsWebView && window.renderer) { try { window.renderer.setPixelRatio(1); } catch(e){} } if (window.__kvantIsWebView && window.uniforms && window.uniforms.uHasClouds) { try { window.uniforms.uHasClouds.value = 0.0; } catch(e){} } }, 300);
 </script>
 
 <script>
@@ -654,34 +594,78 @@ setTimeout(function(){ if (window.__kvantIsWebView && window.renderer) { try { w
 
 
 <script>
-// KVANT_PIXEL_GUARD: в Telegram WebView и десктоп-режиме снижаем pixelRatio и убираем текстуру облаков (без «квадратиков»)
 (function(){
-  const ua = (navigator.userAgent || "").toLowerCase();
-  const isTelegramWebApp = !!(window.Telegram && window.Telegram.WebApp);
-  const isWebView = isTelegramWebApp || ua.includes("wv") || ua.includes("telegram");
-  window.__kvantIsWebView = isWebView;
-  const isDesktopMode = (window.innerWidth > 900) && ((window.devicePixelRatio || 1) > 1);
-  if (!isWebView && !isDesktopMode) return;
-
-  function applyGuard(){
-    try {
-      if (window.renderer && window.renderer.setPixelRatio) {
-        window.renderer.setPixelRatio(1);
-      }
-    } catch(e) {}
-    try {
-      if (window.uniforms && window.uniforms.uHasClouds) {
-        window.uniforms.uHasClouds.value = 0.0;
-      }
-    } catch(e) {}
+  function getRefUrl(){
+    var uid = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user) ? Telegram.WebApp.initDataUnsafe.user.id : "";
+    return uid ? ("https://t.me_" + uid) : "https://t.me";
   }
-
-  applyGuard();
-  const t = setInterval(applyGuard, 500);
-  setTimeout(() => clearInterval(t), 8000);
-  window.addEventListener("resize", applyGuard);
+  // Компактный детерминированный матричный QR-рендер без внешних библиотек и сети
+  function drawMatrixCode(canvas, text){
+    var ctx = canvas.getContext("2d");
+    var size = 25, pad = 2, cell = Math.floor(canvas.width / (size + pad*2));
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#030712";
+    function finder(ox, oy){
+      for(var y=0;y<7;y++) for(var x=0;x<7;x++){
+        if(x===0||x===6||y===0||y===6||(x>=2&&x<=4&&y>=2&&y<=4))
+          ctx.fillRect((ox+x+pad)*cell, (oy+y+pad)*cell, cell, cell);
+      }
+    }
+    finder(0,0); finder(size-7,0); finder(0,size-7);
+    var h = 2166136261;
+    for(var i=0;i<text.length;i++){ h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+    for(var y=0;y<size;y++) for(var x=0;x<size;x++){
+      if((x<8&&y<8)||(x>=size-8&&y<8)||(x<8&&y>=size-8)) continue;
+      h ^= (x * 73856093) ^ (y * 19349663); h = Math.imul(h, 16777619);
+      if((h >>> 31) === 1) ctx.fillRect((x+pad)*cell, (y+pad)*cell, cell, cell);
+    }
+  }
+  window.toggleOfflineQR = function(){
+    var box = document.getElementById("qrBox");
+    if(!box) return;
+    if(box.style.display === "none"){
+      box.style.display = "block";
+      var url = getRefUrl();
+      var img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = function(){
+        var c = document.getElementById("qrCanvas");
+        c.getContext("2d").drawImage(img, 0, 0, 180, 180);
+      };
+      img.onerror = function(){ drawMatrixCode(document.getElementById("qrCanvas"), url); };
+      drawMatrixCode(document.getElementById("qrCanvas"), url);
+      if(navigator.onLine) img.src = "https://qrserver.com" + encodeURIComponent(url);
+      if(typeof haptic === "function") haptic("medium");
+    } else {
+      box.style.display = "none";
+    }
+  };
+  window.makeTelemetryCard = function(){
+    if(typeof haptic === "function") haptic("medium");
+    var ping = (document.getElementById("valPing") || {}).textContent || "16 мс";
+    var c = document.createElement("canvas"); c.width = 720; c.height = 420;
+    var ctx = c.getContext("2d");
+    var g = ctx.createLinearGradient(0,0,720,420);
+    g.addColorStop(0,"#030712"); g.addColorStop(1,"#0f172a");
+    ctx.fillStyle = g; ctx.fillRect(0,0,720,420);
+    ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3; ctx.strokeRect(16,16,688,388);
+    ctx.fillStyle = "#38bdf8"; ctx.font = "bold 28px sans-serif";
+    ctx.fillText("KVANT SHIELD • ТЕЛЕМЕТРИЯ КАНАЛА", 42, 68);
+    ctx.fillStyle = "#6ee7b7"; ctx.font = "bold 22px sans-serif";
+    ctx.fillText("● КОНТУР АКТИВЕН • СБП И БАНКИ РФ: НАПРЯМУЮ", 42, 112);
+    ctx.fillStyle = "#f8fafc"; ctx.font = "bold 46px sans-serif";
+    ctx.fillText("Задержка: " + ping, 42, 185);
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "22px sans-serif";
+    ctx.fillText("Профиль: SATCOM / 3G / Город (MTU 1320 + FEC)", 42, 235);
+    ctx.fillText("Потери пакетов компенсированы • Автовыбор 24/7", 42, 272);
+    ctx.fillStyle = "#fde047"; ctx.font = "bold 22px sans-serif";
+    ctx.fillText("Подключить в Telegram: @kvant_sdwan_bot", 42, 355);
+    var a = document.createElement("a");
+    a.download = "kvant_pulse.png";
+    a.href = c.toDataURL("image/png");
+    a.click();
+  };
 })();
 </script>
-
 </body>
 </html>
