@@ -598,7 +598,7 @@ resumeWebGL();
 (function(){
   function getRefUrl(){
     var uid = (window.Telegram && Telegram.WebApp && Telegram.WebApp.initDataUnsafe && Telegram.WebApp.initDataUnsafe.user) ? Telegram.WebApp.initDataUnsafe.user.id : "";
-    return uid ? ("https://t.me_" + uid) : "https://t.me";
+    return uid ? ("https://t.me/kvant_sdwan_bot?start=ref_" + uid) : "https://t.me/kvant_sdwan_bot";
   }
   // Компактный детерминированный матричный QR-рендер без внешних библиотек и сети
   function drawMatrixCode(canvas, text){
