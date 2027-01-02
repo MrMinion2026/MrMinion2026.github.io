@@ -195,9 +195,9 @@ document.addEventListener("click", function(e) {
 document.addEventListener("click", function(e) {
   var a = e.target.closest("a[href*='kvant_sdwan_bot']");
   if (!a) return;
-  if (window.Telegram && Telegram.WebApp && Telegram.WebApp.openTelegramLink) {
+  if (window.Telegram && Telegram.WebApp && Telegram.WebApp.platform && Telegram.WebApp.platform !== "unknown") {
     e.preventDefault();
-    Telegram.WebApp.openTelegramLink(a.href); setTimeout(function(){ Telegram.WebApp.close(); }, 150);
+    Telegram.WebApp.openTelegramLink(a.href);
   }
 });
 </script>
